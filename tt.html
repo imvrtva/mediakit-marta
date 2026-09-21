@@ -1,395 +1,571 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TikTok Insights | Marta Cazzin</title>
-  <meta name="description" content="TikTok insights for Marta Cazzin based on recent analytics." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <title>
+    TikTok Insights | Marta Cazzin
+  </title>
+
+  <meta
+    name="description"
+    content="TikTok insights for Marta Cazzin based on the latest 28-day analytics."
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  />
+
+
+  <!-- =====================================================
+       TIKTOK-SPECIFIC STYLES
+       ===================================================== -->
 
   <style>
+
     .tt-page {
-      padding-top: 120px;
-      padding-bottom: 92px;
+      padding-top: 72px;
+      padding-bottom: 96px;
     }
 
+
+    /* HERO */
+
     .tt-hero {
-      padding-bottom: 30px;
+      padding-bottom: 46px;
+      margin-bottom: 46px;
+
+      border-bottom:
+        1px solid rgba(150, 105, 127, 0.11);
     }
 
     .tt-hero h1 {
       max-width: 860px;
+
       margin: 12px 0;
-      font-family: var(--font-serif, 'Playfair Display', serif);
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 0.9;
-      letter-spacing: -0.055em;
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size:
+        clamp(3.4rem, 7vw, 5.8rem);
+
+      line-height: 0.95;
+
+      letter-spacing: -0.05em;
     }
 
     .tt-hero p {
-      color: rgba(37, 30, 38, 0.65);
-      font-size: 1.15rem;
+      max-width: 620px;
+
+      margin: 0;
+
+      color: var(--muted);
+
+      font-size: 1.02rem;
     }
 
-    .tt-period-note {
-      margin-top: 18px;
-      display: inline-flex;
-      padding: 10px 15px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.76);
-      color: rgba(37, 30, 38, 0.68);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
+
+    /* MAIN METRICS */
 
     .tt-metrics-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+
+      grid-template-columns:
+        1.25fr 1fr 1fr;
+
       gap: 22px;
+
       margin-bottom: 22px;
-      align-items: stretch;
     }
 
-    .tt-two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-bottom: 22px;
-      align-items: stretch;
-    }
-
-    .tt-single-card {
-      grid-template-columns: 1fr;
-    }
-
-    .tt-single-card > .tt-card,
-    .tt-single-card > .tt-main-card {
-      width: 100%;
-    }
-
-    .tt-card.featured-overview {
-      display: block;
-    }
-
-    .tt-card.featured-overview .tt-card-head {
-      grid-column: 1 / -1;
-      margin-bottom: 4px;
-    }
-
-    .tt-card.featured-overview .tt-number-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 26px;
-    }
-
-    .tt-card.featured-overview .tt-number-list div {
-      min-height: 92px;
-      padding: 18px;
-      border: 1px solid rgba(37, 30, 38, 0.08);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.48);
-    }
-
-    .tt-card.featured-overview .tt-number-list div:last-child {
-      border: 1px solid rgba(37, 30, 38, 0.08);
-      padding: 18px;
-    }
-
-    .tt-card.featured-overview .tt-number-list span,
-    .tt-card.featured-overview .tt-number-list strong {
-      display: block;
-    }
-
-    .tt-card.featured-overview .tt-number-list strong {
-      margin-top: 10px;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      letter-spacing: -0.045em;
-    }
-
-    .tt-card.compact-card {
-      min-height: 100%;
-    }
-
-    .tt-card.wide-card {
-      min-height: auto;
-    }
-
-    .tt-insight-note {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(0, 242, 234, 0.12), transparent 36%),
-        radial-gradient(circle at 90% 0%, rgba(255, 0, 80, 0.12), transparent 36%),
-        rgba(255, 255, 255, 0.52);
-      color: rgba(37, 30, 38, 0.68);
-      line-height: 1.6;
-      font-weight: 600;
-    }
 
     .tt-main-card,
     .tt-card {
       border-radius: 32px;
-      padding: 32px;
-      background: rgba(255, 255, 255, 0.64);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 24px 70px rgba(70, 45, 80, 0.10);
-      backdrop-filter: blur(18px);
+
+      padding: 34px;
+
+      background:
+        rgba(255, 255, 255, 0.76);
+
+      border:
+        1px solid rgba(255, 255, 255, 0.80);
+
+      box-shadow:
+        0 18px 48px rgba(100, 50, 75, 0.085);
+
+      backdrop-filter: blur(16px);
+
+      -webkit-backdrop-filter:
+        blur(16px);
+
       box-sizing: border-box;
     }
 
-    .tt-main-card.dark {
-      color: #fff;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(0, 242, 234, 0.28), transparent 30%),
-        radial-gradient(circle at 96% 8%, rgba(255, 0, 80, 0.36), transparent 34%),
-        linear-gradient(145deg, #101014 0%, #191825 48%, #271425 100%);
-    }
-
-    .tt-main-card span,
-    .tt-card-head .section-tag {
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .tt-main-card h2 {
-      margin: 0;
-      font-size: clamp(2.7rem, 5vw, 4.8rem);
-      line-height: 0.95;
-      letter-spacing: -0.06em;
-    }
-
-    .tt-main-card p {
-      margin: 12px 0 0;
-      color: rgba(37, 30, 38, 0.65);
-    }
-
-    .tt-main-card.dark p {
-      color: rgba(255, 255, 255, 0.78);
-    }
 
     .tt-main-card {
       min-height: 230px;
+
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
     }
 
+
     .tt-main-card.dark {
       min-height: 250px;
+
+      color: #fff;
+
+      background:
+
+        radial-gradient(
+          circle at 12% 12%,
+          rgba(0, 242, 234, 0.25),
+          transparent 30%
+        ),
+
+        radial-gradient(
+          circle at 96% 8%,
+          rgba(255, 0, 80, 0.34),
+          transparent 34%
+        ),
+
+        linear-gradient(
+          145deg,
+          #101014 0%,
+          #191825 48%,
+          #271425 100%
+        );
     }
+
+
+    .tt-main-card > span {
+      display: block;
+
+      margin-bottom: 12px;
+
+      color: var(--rose-dark);
+
+      font-weight: 500;
+    }
+
+
+    .tt-main-card.dark > span {
+      color:
+        rgba(255, 255, 255, 0.72);
+    }
+
+
+    .tt-main-card h2 {
+      margin: 0;
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size:
+        clamp(3rem, 5vw, 4.7rem);
+
+      line-height: 0.95;
+
+      letter-spacing: -0.05em;
+    }
+
+
+    .tt-main-card.dark h2 {
+      color: #fff;
+    }
+
+
+    .tt-main-card p {
+      margin: 12px 0 0;
+
+      color: var(--muted);
+
+      font-size: 0.94rem;
+    }
+
+
+    .tt-main-card.dark p {
+      color:
+        rgba(255, 255, 255, 0.72);
+    }
+
+
+    /* LAYOUT */
+
+    .tt-two-col {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 22px;
+
+      margin-bottom: 22px;
+
+      align-items: stretch;
+    }
+
+
+    .tt-full {
+      margin-bottom: 22px;
+    }
+
+
+    /* CARD HEAD */
 
     .tt-card-head {
       margin-bottom: 28px;
     }
 
+
+    .tt-card-head .section-tag {
+      display: inline-flex;
+
+      margin-bottom: 12px;
+    }
+
+
     .tt-card-head h3 {
       margin: 0;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      letter-spacing: -0.045em;
+
+      font-size:
+        clamp(1.7rem, 3vw, 2.25rem);
+
+      letter-spacing: -0.035em;
     }
 
-    .tt-bars {
-      display: grid;
-      gap: 24px;
-    }
 
-    .tt-bars p {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 0 0 10px;
-      font-weight: 700;
-    }
-
-    .tt-bars p span {
-      color: #171219;
-    }
-
-    .tt-bars p strong {
-      text-align: right;
-      color: rgba(23, 18, 25, 0.68);
-    }
-
-    .tt-track {
-      height: 14px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(37, 30, 38, 0.08);
-    }
-
-    .tt-track i {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #00f2ea, #ff0050);
-    }
-
-    .tt-track.blue i {
-      background: linear-gradient(90deg, #0077ff, #00c2ff);
-    }
-
-    .tt-track.pink i {
-      background: linear-gradient(90deg, #ff0050, #d83bc7);
-    }
-
-    .tt-number-list {
-      display: grid;
-      gap: 18px;
-    }
-
-    .tt-number-list div {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(37, 30, 38, 0.08);
-    }
-
-    .tt-number-list div:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .tt-number-list span {
-      color: rgba(37, 30, 38, 0.72);
-    }
-
-    .tt-number-list strong {
-      font-size: 1.35rem;
-    }
+    /* KEY METRICS */
 
     .tt-clean-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 14px;
     }
 
+
     .tt-clean-metric {
-      min-height: 120px;
+      min-height: 125px;
+
       padding: 22px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.52);
-      border: 1px solid rgba(37, 30, 38, 0.08);
+
+      border-radius: 22px;
+
+      background:
+        rgba(255, 255, 255, 0.54);
+
+      border:
+        1px solid rgba(37, 30, 38, 0.07);
     }
+
 
     .tt-clean-metric span {
       display: block;
+
       margin-bottom: 12px;
-      color: rgba(37, 30, 38, 0.62);
-      font-size: 0.92rem;
-      font-weight: 700;
+
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+      font-weight: 600;
     }
+
 
     .tt-clean-metric strong {
       display: block;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 0.95;
-      letter-spacing: -0.055em;
+
+      color: var(--rose-dark);
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size:
+        clamp(2rem, 4vw, 2.8rem);
+
+      line-height: 1;
+
+      letter-spacing: -0.04em;
     }
 
-    .tt-traffic-layout {
+
+    /* BARS */
+
+    .tt-bars {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      align-items: center;
+
+      gap: 23px;
     }
 
-    .tt-traffic-highlight {
-      padding: 28px;
-      border-radius: 28px;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(0, 242, 234, 0.14), transparent 36%),
-        radial-gradient(circle at 90% 0%, rgba(255, 0, 80, 0.14), transparent 36%),
-        rgba(255, 255, 255, 0.54);
-      border: 1px solid rgba(37, 30, 38, 0.08);
-    }
 
-    .tt-traffic-highlight span {
-      display: block;
-      margin-bottom: 12px;
-      color: rgba(37, 30, 38, 0.60);
-      font-weight: 700;
-    }
-
-    .tt-traffic-highlight strong {
-      display: block;
-      font-size: clamp(2.6rem, 5vw, 4.4rem);
-      line-height: 0.95;
-      letter-spacing: -0.065em;
-    }
-
-    .tt-line-chart {
-      height: 280px;
-      position: relative;
-      margin-top: 8px;
-      border-bottom: 1px solid rgba(37, 30, 38, 0.16);
-      background:
-        linear-gradient(to bottom, transparent 24%, rgba(37, 30, 38, 0.10) 24%, rgba(37, 30, 38, 0.10) calc(24% + 1px), transparent calc(24% + 1px)),
-        linear-gradient(to bottom, transparent 50%, rgba(37, 30, 38, 0.10) 50%, rgba(37, 30, 38, 0.10) calc(50% + 1px), transparent calc(50% + 1px)),
-        linear-gradient(to bottom, transparent 76%, rgba(37, 30, 38, 0.10) 76%, rgba(37, 30, 38, 0.10) calc(76% + 1px), transparent calc(76% + 1px));
-    }
-
-    .tt-line-chart svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .tt-line-chart polyline {
-      fill: none;
-      stroke: #0a84ff;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .tt-chart-labels {
+    .tt-bars p {
       display: flex;
+
       justify-content: space-between;
-      color: rgba(37, 30, 38, 0.55);
-      font-weight: 700;
-      margin-top: 12px;
+
+      gap: 18px;
+
+      margin: 0 0 10px;
+
+      font-weight: 600;
     }
 
-    .tt-activity-chart {
-      height: 330px;
+
+    .tt-bars p span {
+      color: var(--text);
+    }
+
+
+    .tt-bars p strong {
+      color: var(--muted);
+
+      text-align: right;
+
+      font-weight: 500;
+    }
+
+
+    .tt-track {
+      height: 12px;
+
+      overflow: hidden;
+
+      border-radius: 999px;
+
+      background:
+        rgba(37, 30, 38, 0.08);
+    }
+
+
+    .tt-track i {
+      display: block;
+
+      height: 100%;
+
+      border-radius: inherit;
+
+      background:
+        linear-gradient(
+          90deg,
+          #00f2ea,
+          #ff0050
+        );
+    }
+
+
+    .tt-track.blue i {
+      background:
+        linear-gradient(
+          90deg,
+          #0077ff,
+          #00c2ff
+        );
+    }
+
+
+    .tt-track.pink i {
+      background:
+        linear-gradient(
+          90deg,
+          #ff0050,
+          #d83bc7
+        );
+    }
+
+
+    /* NUMBER LIST */
+
+    .tt-number-list {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 14px;
-      align-items: end;
-      padding-top: 30px;
-      margin-bottom: 38px;
+
+      gap: 17px;
     }
 
-    .tt-activity-chart div {
-      position: relative;
-      min-height: 20px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, #ff0050, #d83bc7);
+
+    .tt-number-list div {
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 20px;
+
+      padding-bottom: 17px;
+
+      border-bottom:
+        1px solid rgba(37, 30, 38, 0.08);
     }
 
-    .tt-activity-chart span {
-      position: absolute;
-      left: 50%;
-      bottom: -38px;
-      transform: translateX(-50%);
-      color: rgba(37, 30, 38, 0.55);
-      font-weight: 700;
+
+    .tt-number-list div:last-child {
+      padding-bottom: 0;
+
+      border-bottom: 0;
     }
 
-    @media (max-width: 900px) {
+
+    .tt-number-list span {
+      color: var(--muted);
+    }
+
+
+    .tt-number-list strong {
+      color: var(--rose-dark);
+
+      font-size: 1.35rem;
+    }
+
+
+    /* AUDIENCE HIGHLIGHT */
+
+    .tt-audience-highlight {
+      margin-top: 28px;
+
+      padding: 22px;
+
+      border-radius: 22px;
+
+      background:
+
+        radial-gradient(
+          circle at 12% 20%,
+          rgba(0, 242, 234, 0.10),
+          transparent 38%
+        ),
+
+        radial-gradient(
+          circle at 90% 0%,
+          rgba(255, 0, 80, 0.10),
+          transparent 38%
+        ),
+
+        rgba(255, 255, 255, 0.50);
+    }
+
+
+    .tt-audience-highlight span {
+      display: block;
+
+      margin-bottom: 6px;
+
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+      font-weight: 600;
+    }
+
+
+    .tt-audience-highlight strong {
+      display: block;
+
+      color: var(--rose-dark);
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size:
+        clamp(2rem, 4vw, 3rem);
+
+      line-height: 1;
+    }
+
+
+    /* NOTE */
+
+    .tt-note {
+      margin-top: 22px;
+
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+      line-height: 1.65;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+
+      .tt-metrics-grid {
+        grid-template-columns:
+          1fr 1fr;
+      }
+
+      .tt-metrics-grid
+      .tt-main-card:first-child {
+        grid-column:
+          1 / -1;
+      }
+
+      .tt-clean-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+    }
+
+
+    @media (max-width: 720px) {
+
+      .tt-page {
+        padding-top: 50px;
+      }
+
       .tt-metrics-grid,
-      .tt-two-col,
-      .tt-clean-grid,
-      .tt-traffic-layout,
-      .tt-card.featured-overview .tt-number-list {
+      .tt-two-col {
         grid-template-columns: 1fr;
+      }
+
+      .tt-metrics-grid
+      .tt-main-card:first-child {
+        grid-column: auto;
+      }
+
+      .tt-clean-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+      .tt-main-card,
+      .tt-card {
+        border-radius: 24px;
+
+        padding: 27px;
       }
 
       .tt-bars p {
@@ -398,135 +574,899 @@
 
       .tt-bars p strong {
         display: block;
+
         margin-top: 4px;
+
         text-align: left;
       }
+
     }
+
+
+    @media (max-width: 460px) {
+
+      .tt-clean-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
   </style>
+
 </head>
 
+
 <body>
-  <div class="site">
-    <div class="bg-blur bg-blur-1" aria-hidden="true"></div>
-    <div class="bg-blur bg-blur-2" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">Marta <strong>Cazzin</strong></a>
 
-        <nav class="nav">
-          <a href="index.html">Homepage</
-          <a href="insta.html">Instagram insights</a>
-          <a href="tt.html">TikTok insights</a>
-          <a href="index.html#contact" class="btn btn-primary">Contact</a>
-        </nav>
-      </div>
-    </header>
+<div class="site">
 
-    <main class="container tt-page">
-      <section class="section tt-hero">
-        <span class="section-tag">TikTok insights</span>
-        <h1>@cazzinmarta insights</h1>
-        <p>Data based on the last 30 days · April 28 – May 27</p>
-      </section>
 
-      <section class="tt-metrics-grid">
-        <article class="tt-main-card dark">
-          <span>Post views</span>
-          <h2>780K</h2>
-          <p>Measured from Apr 27 – May 26</p>
-        </article>
+  <div
+    class="bg-blur bg-blur-1"
+    aria-hidden="true"
+  ></div>
 
-        <article class="tt-main-card">
-          <span>Total viewers</span>
-          <h2>340K</h2>
-          <p>68K new viewers</p>
-        </article>
-      </section>
 
-      <section class="tt-two-col tt-single-card">
-        <article class="tt-card featured-overview">
-          <div class="tt-card-head">
-            <span class="section-tag">Overview · Apr 27 – May 26</span>
-            <h3>Key metrics</h3>
-          </div>
+  <div
+    class="bg-blur bg-blur-2"
+    aria-hidden="true"
+  ></div>
 
-          <div class="tt-clean-grid">
-            <div class="tt-clean-metric"><span>Post views</span><strong>780K</strong></div>
-            <div class="tt-clean-metric"><span>Profile views</span><strong>9,395</strong></div>
-          </div>
-        </article>
-      </section>
 
-      <section class="tt-two-col tt-single-card">
-        <article class="tt-card wide-card">
-          <div class="tt-card-head">
-            <span class="section-tag">Traffic source</span>
-            <h3>For You performance</h3>
-          </div>
 
-          <div class="tt-traffic-layout">
-            <div class="tt-traffic-highlight">
-              <span>Main discovery source</span>
-              <strong>58.1%</strong>
-            </div>
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
 
-            <div class="tt-bars">
-              <div>
-                <p><span>For You · 30 days</span><strong>58.1%</strong></p>
-                <div class="tt-track blue"><i style="width:58.1%"></i></div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </section>
+  <header class="site-header">
 
-      <section class="tt-two-col">
-        <article class="tt-card compact-card">
-          <div class="tt-card-head">
-            <span class="section-tag">Audience</span>
-            <h3>Gender split</h3>
-          </div>
+    <div class="container header-inner">
 
-          <div class="tt-bars">
-            <div><p><span>Women</span><strong>81%</strong></p><div class="tt-track blue"><i style="width:81%"></i></div></div>
-            <div><p><span>Men</span><strong>15%</strong></p><div class="tt-track"><i style="width:15%"></i></div></div>
-            <div><p><span>Other</span><strong>4%</strong></p><div class="tt-track"><i style="width:4%"></i></div></div>
-          </div>
-        </article>
 
-        <article class="tt-card compact-card">
-          <div class="tt-card-head">
-            <span class="section-tag">Audience</span>
-            <h3>Age range</h3>
-          </div>
+      <a
+        class="brand"
+        href="index.html"
+      >
+        Marta <strong>Cazzin</strong>
+      </a>
 
-          <div class="tt-bars">
-            <div><p><span>18–24</span><strong>62.2%</strong></p><div class="tt-track blue"><i style="width:62.2%"></i></div></div>
-            <div><p><span>25–34</span><strong>23.9%</strong></p><div class="tt-track blue"><i style="width:23.9%"></i></div></div>
-            <div><p><span>35–44</span><strong>4.8%</strong></p><div class="tt-track blue"><i style="width:4.8%"></i></div></div>
-            <div><p><span>45–54</span><strong>6.9%</strong></p><div class="tt-track blue"><i style="width:6.9%"></i></div></div>
-            <div><p><span>55+</span><strong>2.2%</strong></p><div class="tt-track blue"><i style="width:2.2%"></i></div></div>
-          </div>
-        </article>
-      </section>
 
-      <section class="tt-card">
+      <nav class="nav">
+
+        <a href="index.html">
+          Homepage
+        </a>
+
+        <a href="insta.html">
+          Instagram insights
+        </a>
+
+        <a href="tt.html">
+          TikTok insights
+        </a>
+
+        <a
+          href="index.html#contact"
+          class="btn btn-primary"
+        >
+          Contact
+        </a>
+
+      </nav>
+
+
+    </div>
+
+  </header>
+
+
+
+  <!-- =====================================================
+       CONTENT
+       ===================================================== -->
+
+  <main class="container tt-page">
+
+
+    <!-- HERO -->
+
+    <section class="section tt-hero">
+
+      <span class="section-tag">
+        TikTok insights
+      </span>
+
+      <h1>
+        @cazzinmarta insights
+      </h1>
+
+      <p id="ttPeriod"></p>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         MAIN METRICS
+         =================================================== -->
+
+    <section class="tt-metrics-grid">
+
+
+      <article class="tt-main-card dark">
+
+        <span>
+          Post views
+        </span>
+
+        <h2 id="ttViews"></h2>
+
+        <p id="ttViewsChange"></p>
+
+      </article>
+
+
+      <article class="tt-main-card">
+
+        <span>
+          Total viewers
+        </span>
+
+        <h2 id="ttViewers"></h2>
+
+        <p>
+          <span id="ttNewViewers"></span>
+          new viewers
+        </p>
+
+      </article>
+
+
+      <article class="tt-main-card">
+
+        <span>
+          Followers
+        </span>
+
+        <h2 id="ttFollowers"></h2>
+
+        <p>
+          <span id="ttNetFollowers"></span>
+          net followers in this period
+        </p>
+
+      </article>
+
+
+    </section>
+
+
+
+    <!-- ===================================================
+         ENGAGEMENT
+         =================================================== -->
+
+    <section class="tt-full">
+
+      <article class="tt-card">
+
+
         <div class="tt-card-head">
-          <span class="section-tag">Audience</span>
-          <h3>Top locations</h3>
+
+          <span class="section-tag">
+            Performance
+          </span>
+
+          <h3>
+            Key engagement metrics
+          </h3>
+
         </div>
 
-        <div class="tt-bars">
-          <div><p><span>Italy</span><strong>96.8%</strong></p><div class="tt-track blue"><i style="width:96.8%"></i></div></div>
-          <div><p><span>France</span><strong>2.1%</strong></p><div class="tt-track blue"><i style="width:2.1%"></i></div></div>
-          <div><p><span>Switzerland</span><strong>0.8%</strong></p><div class="tt-track blue"><i style="width:0.8%"></i></div></div>
-          <div><p><span>United States</span><strong>0.2%</strong></p><div class="tt-track blue"><i style="width:0.2%"></i></div></div>
-          <div><p><span>Bulgaria</span><strong>0.1%</strong></p><div class="tt-track blue"><i style="width:0.1%"></i></div></div>
+
+        <div
+          class="tt-clean-grid"
+          id="ttEngagementMetrics"
+        ></div>
+
+
+      </article>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         AUDIENCE
+         =================================================== -->
+
+    <section class="tt-two-col">
+
+
+      <!-- VIEWER GENDER -->
+
+      <article class="tt-card">
+
+
+        <div class="tt-card-head">
+
+          <span class="section-tag">
+            Recent audience
+          </span>
+
+          <h3>
+            Viewer gender
+          </h3>
+
         </div>
 
-      </section>
-    </main>
-  </div>
+
+        <div
+          class="tt-bars"
+          id="ttViewerGender"
+        ></div>
+
+
+        <div class="tt-audience-highlight">
+
+          <span>
+            Female viewers
+          </span>
+
+          <strong id="ttFemaleViewers"></strong>
+
+        </div>
+
+
+      </article>
+
+
+
+      <!-- FOLLOWER GENDER -->
+
+      <article class="tt-card">
+
+
+        <div class="tt-card-head">
+
+          <span class="section-tag">
+            Community
+          </span>
+
+          <h3>
+            Follower gender
+          </h3>
+
+        </div>
+
+
+        <div
+          class="tt-bars"
+          id="ttFollowerGender"
+        ></div>
+
+
+        <div class="tt-audience-highlight">
+
+          <span>
+            Female followers
+          </span>
+
+          <strong id="ttFemaleFollowers"></strong>
+
+        </div>
+
+
+      </article>
+
+
+    </section>
+
+
+
+    <!-- ===================================================
+         DISCOVERY
+         =================================================== -->
+
+    <section class="tt-full">
+
+
+      <article class="tt-card">
+
+
+        <div class="tt-card-head">
+
+          <span class="section-tag">
+            Discovery
+          </span>
+
+          <h3>
+            Audience reach
+          </h3>
+
+        </div>
+
+
+        <div class="tt-number-list">
+
+
+          <div>
+
+            <span>
+              Total viewers
+            </span>
+
+            <strong id="ttViewersHighlight"></strong>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              New viewers
+            </span>
+
+            <strong id="ttNewViewersHighlight"></strong>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              New viewer share
+            </span>
+
+            <strong id="ttNewViewerShare"></strong>
+
+          </div>
+
+
+        </div>
+
+
+        <p class="tt-note">
+          Viewer metrics represent the audience reached during the selected
+          TikTok analytics period and are separate from the account's total
+          follower count.
+        </p>
+
+
+      </article>
+
+
+    </section>
+
+
+  </main>
+
+
+</div>
+
+
+
+<!-- ==========================================================
+     TIKTOK DATA
+
+     ↓↓↓ IN FUTURE, UPDATE ONLY THIS SECTION ↓↓↓
+
+     Everything else is generated automatically.
+     ========================================================== -->
+
+
+<script>
+
+
+const tiktokData = {
+
+
+  /* ==============================
+     PERIOD
+     ============================== */
+
+  period: {
+
+    days: 28,
+
+    start: "Aug 17",
+
+    end: "Sep 13"
+
+  },
+
+
+  /* ==============================
+     ACCOUNT
+     ============================== */
+
+  account: {
+
+    followers: 387912,
+
+    netFollowers: -767
+
+  },
+
+
+  /* ==============================
+     PERFORMANCE
+     ============================== */
+
+  performance: {
+
+    postViews: 851300,
+
+    postViewsChange: -39.8,
+
+    profileViews: 9900,
+
+    likes: 60000,
+
+    comments: 815,
+
+    shares: 3400
+
+  },
+
+
+  /* ==============================
+     VIEWERS
+     ============================== */
+
+  viewers: {
+
+    total: 465200,
+
+    new: 138500
+
+  },
+
+
+  /* ==============================
+     VIEWER GENDER
+
+     This refers to the people
+     viewing your content during
+     this analytics period.
+     ============================== */
+
+  viewerGender: {
+
+    Women: 80,
+
+    Men: 17,
+
+    Other: 3
+
+  },
+
+
+  /* ==============================
+     FOLLOWER GENDER
+
+     This refers to your current
+     follower audience.
+     ============================== */
+
+  followerGender: {
+
+    Women: 76,
+
+    Men: 24
+
+  }
+
+};
+
+
+
+/* ==========================================================
+   DON'T EDIT BELOW THIS LINE
+   ========================================================== */
+
+
+
+/* ==========================================================
+   FORMATTING
+   ========================================================== */
+
+
+const ttFormatNumber = (number) => {
+
+  return new Intl.NumberFormat(
+    "en-US"
+  ).format(number);
+
+};
+
+
+
+const ttFormatCompact = (number) => {
+
+
+  if (number >= 1000000) {
+
+    return (
+      number / 1000000
+    )
+    .toFixed(1)
+    .replace(".0", "") + "M";
+
+  }
+
+
+  if (number >= 1000) {
+
+    return (
+      number / 1000
+    )
+    .toFixed(1)
+    .replace(".0", "") + "K";
+
+  }
+
+
+  return String(number);
+
+};
+
+
+
+const ttFormatPercent = (number) => {
+
+  return `${Number(number).toFixed(1)}%`;
+
+};
+
+
+
+const ttFormatSigned = (number) => {
+
+  if (number > 0) {
+
+    return `+${ttFormatNumber(number)}`;
+
+  }
+
+  return ttFormatNumber(number);
+
+};
+
+
+
+/* ==========================================================
+   PERIOD
+   ========================================================== */
+
+
+document.getElementById(
+  "ttPeriod"
+).textContent =
+
+  `Data based on the last ${tiktokData.period.days} days · ${tiktokData.period.start} – ${tiktokData.period.end}`;
+
+
+
+/* ==========================================================
+   MAIN METRICS
+   ========================================================== */
+
+
+document.getElementById(
+  "ttViews"
+).textContent =
+
+  ttFormatCompact(
+    tiktokData.performance.postViews
+  );
+
+
+
+const viewsChange =
+  tiktokData.performance.postViewsChange;
+
+
+document.getElementById(
+  "ttViewsChange"
+).textContent =
+
+  `${viewsChange > 0 ? "+" : ""}${viewsChange}% compared with the previous period`;
+
+
+
+document.getElementById(
+  "ttViewers"
+).textContent =
+
+  ttFormatCompact(
+    tiktokData.viewers.total
+  );
+
+
+
+document.getElementById(
+  "ttNewViewers"
+).textContent =
+
+  ttFormatCompact(
+    tiktokData.viewers.new
+  );
+
+
+
+document.getElementById(
+  "ttFollowers"
+).textContent =
+
+  ttFormatNumber(
+    tiktokData.account.followers
+  );
+
+
+
+document.getElementById(
+  "ttNetFollowers"
+).textContent =
+
+  ttFormatSigned(
+    tiktokData.account.netFollowers
+  );
+
+
+
+/* ==========================================================
+   ENGAGEMENT METRICS
+   ========================================================== */
+
+
+const engagementMetrics = {
+
+  "Profile views":
+    tiktokData.performance.profileViews,
+
+  "Likes":
+    tiktokData.performance.likes,
+
+  "Comments":
+    tiktokData.performance.comments,
+
+  "Shares":
+    tiktokData.performance.shares
+
+};
+
+
+
+const engagementContainer =
+
+  document.getElementById(
+    "ttEngagementMetrics"
+  );
+
+
+
+Object.entries(
+  engagementMetrics
+).forEach(
+  ([label, value]) => {
+
+
+    const item =
+      document.createElement("div");
+
+
+    item.className =
+      "tt-clean-metric";
+
+
+    item.innerHTML = `
+
+      <span>
+        ${label}
+      </span>
+
+      <strong>
+        ${ttFormatCompact(value)}
+      </strong>
+
+    `;
+
+
+    engagementContainer.appendChild(
+      item
+    );
+
+
+  }
+);
+
+
+
+/* ==========================================================
+   GENERATE PERCENTAGE BARS
+   ========================================================== */
+
+
+function ttCreatePercentageBars(
+  elementId,
+  data,
+  highlight = null
+) {
+
+
+  const container =
+
+    document.getElementById(
+      elementId
+    );
+
+
+  container.innerHTML = "";
+
+
+  Object.entries(
+    data
+  ).forEach(
+    ([label, value]) => {
+
+
+      const item =
+        document.createElement("div");
+
+
+      const barClass =
+
+        label === highlight
+          ? "blue"
+          : "";
+
+
+      item.innerHTML = `
+
+        <p>
+
+          <span>
+            ${label}
+          </span>
+
+          <strong>
+            ${ttFormatPercent(value)}
+          </strong>
+
+        </p>
+
+
+        <div class="tt-track ${barClass}">
+
+          <i
+            style="width:${Math.min(
+              value,
+              100
+            )}%"
+          ></i>
+
+        </div>
+
+      `;
+
+
+      container.appendChild(
+        item
+      );
+
+
+    }
+  );
+
+
+}
+
+
+
+/* ==========================================================
+   VIEWER GENDER
+   ========================================================== */
+
+
+ttCreatePercentageBars(
+
+  "ttViewerGender",
+
+  tiktokData.viewerGender,
+
+  "Women"
+
+);
+
+
+
+document.getElementById(
+  "ttFemaleViewers"
+).textContent =
+
+  ttFormatPercent(
+    tiktokData.viewerGender.Women
+  );
+
+
+
+/* ==========================================================
+   FOLLOWER GENDER
+   ========================================================== */
+
+
+ttCreatePercentageBars(
+
+  "ttFollowerGender",
+
+  tiktokData.followerGender,
+
+  "Women"
+
+);
+
+
+
+document.getElementById(
+  "ttFemaleFollowers"
+).textContent =
+
+  ttFormatPercent(
+    tiktokData.followerGender.Women
+  );
+
+
+
+/* ==========================================================
+   DISCOVERY
+   ========================================================== */
+
+
+document.getElementById(
+  "ttViewersHighlight"
+).textContent =
+
+  ttFormatNumber(
+    tiktokData.viewers.total
+  );
+
+
+
+document.getElementById(
+  "ttNewViewersHighlight"
+).textContent =
+
+  ttFormatNumber(
+    tiktokData.viewers.new
+  );
+
+
+
+const newViewerShare =
+
+  (
+    tiktokData.viewers.new /
+
+    tiktokData.viewers.total
+
+  ) * 100;
+
+
+
+document.getElementById(
+  "ttNewViewerShare"
+).textContent =
+
+  ttFormatPercent(
+    newViewerShare
+  );
+
+
+</script>
+
+
 </body>
+
 </html>
