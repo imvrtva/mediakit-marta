@@ -1,0 +1,87 @@
+name: Media kit · Insights e pubblicazione
+
+on:
+  push:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+    inputs:
+      instagram_new_token:
+        description: Token Instagram creato da meno di 24 ore
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: media-kit-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sync_failed: ${{ steps.sync.outcome == 'failure' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v6
+        if: github.event_name != 'push'
+        with:
+          node-version: '24'
+      - name: Aggiorna i dati delle piattaforme
+        id: sync
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.INSIGHTS_SECRETS_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_SKIP_REFRESH: ${{ inputs.instagram_new_token }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: node scripts/sync-insights.mjs
+      - name: Salva la rilevazione pubblica
+        if: github.event_name != 'push'
+        run: |
+          git add data/insights.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aggiorna gli insight del media kit"
+          git pull --rebase
+          git push
+      - name: Prepara i soli file pubblici
+        run: |
+          mkdir -p public/data
+          cp index.html insta.html tt.html style.css media-kit.js insta.js tt.js insights-live.js public/
+          cp data/insights.json public/data/
+          cp -R foto public/
+          if [ -f CNAME ]; then cp CNAME public/; fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Segnala eventuali errori di sincronizzazione
+        if: needs.build.outputs.sync_failed == 'true'
+        run: exit 1

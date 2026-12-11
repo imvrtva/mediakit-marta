@@ -1,1666 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
   <title>Marta Cazzin – Content Creator Media Kit</title>
-
-  <meta
-    name="description"
-    content="Marta Cazzin – Media Kit 2026. Italian content creator with a predominantly female community across TikTok and Instagram, creating direct and personal content around relationships, female experiences, social expectations, beauty and everyday life."
-  />
-
+  <meta name="description" content="Marta Cazzin, Italian content creator. Videos and carousels on relationships, consent and social expectations. Brand collaborations, services and audience insights." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  >
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-
-  <style>
-
-    .language-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 8px 24px rgba(95, 55, 78, 0.08);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .language-btn {
-      appearance: none;
-      border: 0;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      font-family: "DM Sans", sans-serif;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition:
-        background 0.2s ease,
-        color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    .language-btn:hover {
-      color: var(--rose-dark);
-    }
-
-    .language-btn.active {
-      color: #fff;
-      background: linear-gradient(
-        135deg,
-        var(--rose),
-        var(--rose-dark)
-      );
-      box-shadow: 0 5px 14px rgba(181, 111, 142, 0.20);
-    }
-
-    .language-btn:active {
-      transform: scale(0.96);
-    }
-
-    .language-btn:focus-visible {
-      outline: 2px solid var(--rose);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 850px) {
-
-      .language-switcher {
-        padding: 3px;
-      }
-
-      .language-btn {
-        padding: 6px 9px;
-        font-size: 0.72rem;
-      }
-
-    }
-
-  </style>
-
+  <script src="media-kit.js" defer></script>
+  <script src="insights-live.js" defer></script>
 </head>
-
 <body>
-
-<div class="site">
-
-  <div
-    class="bg-blur bg-blur-1"
-    aria-hidden="true"
-  ></div>
-
-  <div
-    class="bg-blur bg-blur-2"
-    aria-hidden="true"
-  ></div>
-
-
-  <!-- =====================================================
-       HEADER
-       ===================================================== -->
-
   <header class="site-header">
-
     <div class="container header-inner">
-
-      <a class="brand" href="#">
-        Marta <strong>Cazzin</strong>
-      </a>
-
-      <nav class="nav">
-
-        <a
-          href="#about"
-          data-i18n="nav.about"
-        >
-          About me
-        </a>
-
-        <a
-          href="#brand-fit"
-          data-i18n="nav.brandFit"
-        >
-          Brand fit
-        </a>
-
-        <a
-          href="#collabs"
-          data-i18n="nav.collaborations"
-        >
-          Collaborations
-        </a>
-
-        <a
-          href="insta.html"
-          data-i18n="nav.instagram"
-        >
-          Instagram insights
-        </a>
-
-        <a
-          href="tt.html"
-          data-i18n="nav.tiktok"
-        >
-          TikTok insights
-        </a>
-
-        <div
-          class="language-switcher"
-          role="group"
-          aria-label="Language selector"
-        >
-
-          <button
-            type="button"
-            class="language-btn active"
-            data-language="en"
-            aria-pressed="true"
-          >
-            EN
-          </button>
-
-          <button
-            type="button"
-            class="language-btn"
-            data-language="it"
-            aria-pressed="false"
-          >
-            IT
-          </button>
-
-        </div>
-
-        <a
-          href="#contact"
-          class="btn btn-primary"
-          data-i18n="nav.contact"
-        >
-          Contact
-        </a>
-
+      <a class="brand" href="#" aria-label="Marta Cazzin · Home">Marta Cazzin<span>.</span></a>
+      <nav class="nav" aria-label="Media kit">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#collabs" data-i18n="nav.collaborations">Collaborations</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#insights">Insights</a>
       </nav>
-
-    </div>
-
-  </header>
-
-
-  <main>
-
-
-    <!-- =====================================================
-         HERO
-         ===================================================== -->
-
-    <section class="hero">
-
-      <div class="container hero-grid">
-
-        <div class="hero-image-wrap">
-
-          <img
-            src="foto/fotina.heic"
-            class="hero-photo"
-            alt="Marta Cazzin"
-          />
-
+      <div class="header-actions">
+        <div class="language-switcher" role="group" aria-label="IT / EN">
+          <button type="button" class="language-btn active" data-language="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="language-btn" data-language="it" aria-pressed="false" lang="it">IT</button>
         </div>
-
-        <div class="hero-copy">
-
-          <span
-            class="eyebrow"
-            data-i18n="hero.eyebrow"
-          >
-            Content Creator · Media Kit 2026
-          </span>
-
-          <h1 data-i18n="hero.title">
-            It usually starts with “Amica…”
-          </h1>
-
-          <p
-            class="hero-text"
-            data-i18n="hero.text"
-          >
-            I'm Marta, an Italian content creator with a predominantly female
-            community. I talk about relationships, being a woman, social
-            expectations, beauty and all those everyday things that somehow
-            turn into a conversation. My videos are a lot like me: direct,
-            personal and always open to different points of view.
-          </p>
-
-          <div class="hero-ctas">
-
-            <a
-              href="#performance"
-              class="btn btn-primary"
-              data-i18n="hero.audience"
-            >
-              Meet my community
-            </a>
-
-            <a
-              href="#contact"
-              class="btn btn-ghost"
-              data-i18n="hero.collaborate"
-            >
-              Let's work together
-            </a>
-
-          </div>
-
-        </div>
-
+        <a href="#contact" class="btn btn-primary" data-i18n="nav.contact">Contact</a>
       </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         KEY NUMBERS
-         ===================================================== -->
-
-    <section
-      id="performance"
-      class="section"
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span
-            class="section-tag"
-            data-i18n="performance.tag"
-          >
-            At a glance
-          </span>
-
-          <h2 data-i18n="performance.title">
-            More than an audience, a community that talks back
-          </h2>
-
-          <p
-            class="section-sub"
-            data-i18n="performance.text"
-          >
-            My community is predominantly female and based in Italy.
-            Across TikTok and Instagram, my content also reaches people
-            who don't follow me yet — and very often turns into
-            conversations in the comments.
-          </p>
-
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Content creator · Media kit</p>
+          <h1>Marta <em>Cazzin</em></h1>
+          <p class="hero-line" data-i18n="hero.title">Relationships, consent and the things we take for granted.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary" data-i18n="hero.collaborate">Work with me</a>
+            <a href="#insights" class="text-link" data-i18n="hero.audience">Explore the insights</a>
+          </div>
         </div>
-
+        <figure class="hero-portrait">
+          <div class="lace-frame">
+            <img src="foto/marta-cover.webp" width="1403" height="1500" alt="Marta Cazzin" fetchpriority="high">
+          </div>
+          <figcaption>
+            <a href="https://instagram.com/mvrtva">Instagram ↗</a>
+            <a href="https://tiktok.com/@cazzinmarta">TikTok ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="performance" class="section" >
+      <div class="container">
+        <p class="eyebrow" data-insights-summary data-i18n="performance.snapshot">Audience snapshot · Historical data</p>
 
         <div class="performance-grid">
-
-          <div class="card performance-card">
-
-            <span class="performance-number">
-              01
-            </span>
-
+          <div class="card performance-card" data-current="tiktok">
             <h3>387.9K</h3>
-
-            <p data-i18n="performance.tiktok">
-              TikTok followers
-            </p>
-
+            <time hidden></time>
+            <p data-i18n="performance.tiktok">TikTok followers</p>
           </div>
-
-
-          <div class="card performance-card">
-
-            <span class="performance-number">
-              02
-            </span>
-
+          <div class="card performance-card" data-current="instagram">
             <h3>48.8K</h3>
-
-            <p data-i18n="performance.instagram">
-              Instagram followers
-            </p>
-
+            <time hidden></time>
+            <p data-i18n="performance.instagram">Instagram followers</p>
           </div>
-
-
           <div class="card performance-card">
-
-            <span class="performance-number">
-              03
-            </span>
 
             <h3>1.7M+</h3>
-
-            <p data-i18n="performance.views">
-              Recent views across Instagram and TikTok
-            </p>
-
+            <p data-i18n="performance.views">Views across Instagram and TikTok</p>
           </div>
-
-
           <div class="card performance-card">
-
-            <span class="performance-number">
-              04
-            </span>
 
             <h3>73–80%</h3>
-
-            <p data-i18n="performance.female">
-              Female audience across my recent Instagram and TikTok insights
-            </p>
-
+            <p data-i18n="performance.female">Women in my Instagram and TikTok audiences</p>
           </div>
-
-        </div>
-
-
-        <div
-          class="actions"
-          style="justify-content:center; margin-top:36px;"
-        >
-
-          <a
-            class="insights-button"
-            href="insta.html"
-            data-i18n="performance.instagramButton"
-          >
-            Instagram insights
-          </a>
-
-          <a
-            class="insights-button"
-            href="tt.html"
-            data-i18n="performance.tiktokButton"
-          >
-            TikTok insights
-          </a>
-
         </div>
 
       </div>
-
     </section>
 
-
-    <!-- =====================================================
-         ABOUT MARTA
-         ===================================================== -->
-
-    <section
-      id="about"
-      class="section"
-    >
-
+    <section id="about" class="section" >
       <div class="container about-grid">
-
+        <div class="lace-frame about-photo">
+          <img src="foto/marta-about.webp" width="775" height="1000" loading="lazy" decoding="async" alt="Marta Cazzin">
+        </div>
         <div class="glass-card">
-
-          <span
-            class="section-tag"
-            data-i18n="about.tag"
-          >
-            Hi, I'm Marta
-          </span>
-
-          <h2 data-i18n="about.title">
-            And yes, I really do call my community “amica”.
-          </h2>
-
-          <p data-i18n="about.text">
-            My content comes from the kind of conversations I'd have
-            with a friend. Sometimes we talk about relationships,
-            sometimes about being a woman, and sometimes about something
-            completely normal that makes me stop and think: wait,
-            why have we always accepted this as normal?
-          </p>
-
+          <span class="section-tag" data-i18n="about.tag">About me</span>
+          <h2 data-i18n="about.title">It starts with a question.</h2>
+          <p data-i18n="about.text">I'm Marta. I make videos and carousels about relationships, consent and what we're taught to expect from ourselves and others. For example, why do we make children feel guilty for refusing a kiss, then wonder why they struggle to say no as adults?</p>
           <ul class="clean-list">
-
-            <li data-i18n="about.item1">
-              I talk about things I've experienced, things I think about
-              and situations that are part of everyday life.
-            </li>
-
-            <li data-i18n="about.item2">
-              I'm pretty direct about what I think, but I don't expect
-              everyone to agree with me. Actually, I like it when different
-              experiences and opinions enter the conversation.
-            </li>
-
-            <li data-i18n="about.item3">
-              For me, a video doesn't really end when I post it.
-              Very often the most interesting part continues in the comments,
-              shares and conversations with my community.
-            </li>
-
+            <li data-i18n="about.item1">I use everyday examples to talk about things that can feel abstract.</li>
+            <li data-i18n="about.item2">Sometimes I play both sides of the conversation. A sketch is a good way to get straight to the objection.</li>
+            <li data-i18n="about.item3">In the comments, people share what happened to them, or tell me exactly where they disagree. Both can spark the next video.</li>
           </ul>
-
         </div>
-
-
         <div class="card">
-
-          <span
-            class="section-tag"
-            data-i18n="audience.tag"
-          >
-            My community
-          </span>
-
-          <h3 data-i18n="audience.title">
-            Predominantly female. Young. Mostly Italian.
-          </h3>
-
-          <p data-i18n="audience.text">
-            Most of my community is made up of young women in Italy,
-            especially between 18 and 34. They're not just numbers on
-            an insights page: they comment, tell me their stories,
-            disagree with me, share their experiences and make the
-            conversation bigger.
-          </p>
-
+          <span class="section-tag" data-i18n="audience.tag">My community</span>
+          <h3 data-i18n="audience.title">Mostly women in Italy</h3>
+          <p data-i18n="audience.text">A large part of my audience is aged 18 to 34. On TikTok and Instagram we talk about boundaries, relationships and the ways we're taught to behave.</p>
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =====================================================
-         CONTENT
-         ===================================================== -->
-
-    <section
-      id="content"
-      class="section"
-    >
-
+    <section id="collabs" class="section" >
       <div class="container">
-
         <div class="section-heading">
-
-          <span
-            class="section-tag"
-            data-i18n="content.tag"
-          >
-            My content
-          </span>
-
-          <h2 data-i18n="content.title">
-            I talk about the things we'd probably talk about between friends.
-          </h2>
-
-          <p
-            class="section-sub"
-            data-i18n="content.text"
-          >
-            Most of my ideas start with something I've experienced,
-            noticed or questioned. If it makes me think “we should talk
-            about this”, there's a good chance it will become a video.
-          </p>
-
+          <span class="section-tag" data-i18n="collabs.tag">Brand partnerships</span>
+          <h2 data-i18n="collabs.title">Brands I've worked with</h2>
+          <p class="section-sub" data-i18n="collabs.text">A selection of my past collaborations.</p>
         </div>
-
-
-        <div class="cards-2">
-
-          <div class="card">
-
-            <h3 data-i18n="content.whatTitle">
-              What I talk about
-            </h3>
-
-            <p data-i18n="content.whatText">
-              Relationships, female experiences, social expectations,
-              body image, self-confidence, beauty, lifestyle and everyday
-              situations. Basically, all those things that can start with
-              a simple thought and somehow turn into a much bigger conversation.
-            </p>
-
-          </div>
-
-
-          <div class="card">
-
-            <h3 data-i18n="content.howTitle">
-              How I talk about it
-            </h3>
-
-            <p data-i18n="content.howText">
-              Like I would with a friend. I'm direct, personal and I say
-              what I think, but my point of view is never meant to be the
-              only one. I like creating content that gives people something
-              to talk about — even when they don't agree with me.
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         BRAND FIT
-         ===================================================== -->
-
-    <section
-      id="brand-fit"
-      class="section performance-section"
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span
-            class="section-tag"
-            data-i18n="brands.tag"
-          >
-            What I look for in a brand
-          </span>
-
-          <h2 data-i18n="brands.title">
-            If I wouldn't recommend it to a friend, I wouldn't recommend
-            it to my community either.
-          </h2>
-
-          <p
-            class="section-sub"
-            data-i18n="brands.text"
-          >
-            I don't want a collaboration to feel like a random ad in the
-            middle of my content. I prefer working with brands, products
-            and services that actually make sense for me and that I can
-            talk about without suddenly sounding like a different person.
-          </p>
-
-        </div>
-
-
-        <div class="performance-grid">
-
-          <div class="card performance-card">
-
-            <span class="performance-number">
-              01
-            </span>
-
-            <h3 data-i18n="brands.everydayTitle">
-              Something I'd actually use
-            </h3>
-
-            <p data-i18n="brands.everydayText">
-              The easiest collaborations are with brands I already know
-              and use. But I also love discovering something new when
-              it's genuinely useful, interesting or simply something
-              I can see becoming part of my everyday life.
-            </p>
-
-          </div>
-
-
-          <div class="card performance-card">
-
-            <span class="performance-number">
-              02
-            </span>
-
-            <h3 data-i18n="brands.impactTitle">
-              Values matter too
-            </h3>
-
-            <p data-i18n="brands.impactText">
-              I care about what I'm recommending, not just how it looks
-              on camera. I pay attention to the choices and impact of
-              the brands I work with, which is also why I don't accept
-              collaborations with fast-fashion brands.
-            </p>
-
-          </div>
-
-
-          <div
-            class="card performance-card performance-card-wide"
-          >
-
-            <span class="performance-number">
-              03
-            </span>
-
-            <h3 data-i18n="brands.crueltyTitle">
-              Being vegan is part of my choices
-            </h3>
-
-            <p data-i18n="brands.crueltyText">
-              I've been vegan for years, so naturally this also affects
-              the products and brands I choose to promote. When relevant,
-              I pay attention to ingredients, cruelty-free practices and
-              how a product is made before deciding whether it makes sense
-              for me.
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         WAYS TO WORK TOGETHER
-         ===================================================== -->
-
-    <section
-      id="services"
-      class="section"
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span
-            class="section-tag"
-            data-i18n="services.tag"
-          >
-            How we can work together
-          </span>
-
-          <h2 data-i18n="services.title">
-            One video, a campaign or something longer-term.
-          </h2>
-
-          <p
-            class="section-sub"
-            data-i18n="services.text"
-          >
-            Every collaboration is different. I'm happy to find the format
-            that works best for the brand while still feeling natural for
-            my content and my community.
-          </p>
-
-        </div>
-
-
-        <div class="cards-2">
-
-          <div class="card">
-
-            <h3 data-i18n="services.socialTitle">
-              TikTok, Reels &amp; Stories
-            </h3>
-
-            <p data-i18n="services.socialText">
-              Content created for my TikTok and Instagram channels,
-              with the product or brand integrated naturally into the
-              way I usually communicate.
-            </p>
-
-          </div>
-
-
-          <div class="card">
-
-            <h3 data-i18n="services.ugcTitle">
-              UGC &amp; branded content
-            </h3>
-
-            <p data-i18n="services.ugcText">
-              Short-form content created for the brand's own social
-              channels and digital campaigns, while keeping my personal
-              and conversational style.
-            </p>
-
-          </div>
-
-
-          <div class="card">
-
-            <h3 data-i18n="services.longTitle">
-              Long-term partnerships
-            </h3>
-
-            <p data-i18n="services.longText">
-              I especially like collaborations that don't stop after one post.
-              When I genuinely like and use something, working together over
-              time makes the partnership feel much more natural to me and
-              to my community.
-            </p>
-
-          </div>
-
-
-          <div class="card">
-
-            <h3 data-i18n="services.eventsTitle">
-              Events &amp; experiences
-            </h3>
-
-            <p data-i18n="services.eventsText">
-              Events, launches, trips and brand experiences that I can
-              share naturally through my content and bring my community
-              along with me.
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
-         COLLABORATIONS
-         ===================================================== -->
-
-    <section
-      id="collabs"
-      class="section"
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <span
-            class="section-tag"
-            data-i18n="collabs.tag"
-          >
-            Some of my collaborations
-          </span>
-
-          <h2 data-i18n="collabs.title">
-            Brands I've worked with
-          </h2>
-
-          <p
-            class="section-sub"
-            data-i18n="collabs.text"
-          >
-            Some of the brands I've had the chance to work with
-            and bring into my content.
-          </p>
-
-        </div>
-
-
         <div class="logo-row">
-
-          <a
-            href="https://flerworld.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="logo-card"
-          >
-            <img
-              src="foto/fler.png"
-              alt="Fler"
-              loading="lazy"
-            >
-          </a>
-
-          <a
-            href="https://www.nuvenia.it"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="logo-card"
-          >
-            <img
-              src="foto/nuvenia.png"
-              alt="Nuvenia"
-              loading="lazy"
-            >
-          </a>
-
-          <a
-            href="https://shop.air-up.com/it"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="logo-card"
-          >
-            <img
-              src="foto/air.png"
-              alt="Air Up"
-              loading="lazy"
-            >
-          </a>
-
-          <a
-            href="https://www.ghdhair.com/it"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="logo-card"
-          >
-            <img
-              src="foto/ghd.png"
-              alt="GHD"
-              loading="lazy"
-            >
-          </a>
-
-          <a
-            href="https://cliomakeupshop.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="logo-card"
-          >
-            <img
-              src="foto/clio.png"
-              alt="ClioMakeUp"
-              loading="lazy"
-            >
-          </a>
-
-          <a
-            href="https://www.lovable.it"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="logo-card"
-          >
-            <img
-              src="foto/lovable.png"
-              alt="Lovable"
-              loading="lazy"
-            >
-          </a>
-
+          <a href="https://flerworld.com" target="_blank" rel="noopener noreferrer" class="logo-card"    >
+            <img src="foto/fler.png" alt="Fler" loading="lazy"     ></a>
+          <a href="https://www.nuvenia.it" target="_blank" rel="noopener noreferrer" class="logo-card"    >
+            <img src="foto/nuvenia.png" alt="Nuvenia" loading="lazy"     ></a>
+          <a href="https://shop.air-up.com/it" target="_blank" rel="noopener noreferrer" class="logo-card"    >
+            <img src="foto/air.png" alt="Air Up" loading="lazy"     ></a>
+          <a href="https://www.ghdhair.com/it" target="_blank" rel="noopener noreferrer" class="logo-card"    >
+            <img src="foto/ghd.png" alt="GHD" loading="lazy"     ></a>
+          <a href="https://cliomakeupshop.com" target="_blank" rel="noopener noreferrer" class="logo-card"    >
+            <img src="foto/clio.png" alt="ClioMakeUp" loading="lazy"     ></a>
+          <a href="https://www.lovable.it" target="_blank" rel="noopener noreferrer" class="logo-card"    >
+            <img src="foto/lovable.png" alt="Lovable" loading="lazy"     ></a>
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =====================================================
-         INSIGHTS
-         ===================================================== -->
-
-    <section
-      id="insights"
-      class="section"
-    >
-
+    <section id="services" class="section" >
       <div class="container">
+        <div class="section-heading">
+          <span class="section-tag" data-i18n="services.tag">Services</span>
+          <h2 data-i18n="services.title">How we can work together</h2>
+          <p class="section-sub" data-i18n="services.text">Tell me what you want the content to do. We can choose a format and build the idea around it.</p>
+        </div>
+        <div class="cards-2">
+          <div class="card">
+            <h3 data-i18n="services.socialTitle">Sponsored content</h3>
+            <p data-i18n="services.socialText">Videos and social content published on my Instagram or TikTok, developed around a brief we agree on together.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="services.ugcTitle">UGC for your channels</h3>
+            <p data-i18n="services.ugcText">I create videos for your brand to publish. We agree on the format, delivery and usage rights up front.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="services.longTitle">Ongoing partnerships</h3>
+            <p data-i18n="services.longText">A series of videos or a partnership over time, with room to explore different ideas around the same product or theme.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="services.eventsTitle">Events and launches</h3>
+            <p data-i18n="services.eventsText">I cover events, launches and brand experiences through content that brings my audience along.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="content" class="section" >
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag" data-i18n="content.tag">My content</span>
+          <h2 data-i18n="content.title">Who decided that's how it works?</h2>
+          <p class="section-sub" data-i18n="content.text">What counts as cheating when two people have different ideas of fidelity? What does it mean to freely say yes? I like taking questions like these out of the abstract and putting them back into everyday situations.</p>
+        </div>
+        <div class="cards-2">
+          <div class="card">
+            <h3 data-i18n="content.whatTitle">What I talk about</h3>
+            <p data-i18n="content.whatText">Relationships, consent, personal boundaries and the expectations placed on women. I also share parts of my daily life, including beauty and the choices I make as a vegan.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="content.howTitle">How I tell the story</h3>
+            <p data-i18n="content.howText">A question straight to camera, a back-and-forth with a character I play, or a carousel when the topic needs more room.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brand-fit" class="section performance-section" >
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag" data-i18n="brands.tag">Choosing a partnership</span>
+          <h2 data-i18n="brands.title">I'd put my name to it.</h2>
+          <p class="section-sub" data-i18n="brands.text">Before I say yes, I ask myself how I'd talk about the product in one of my own videos and what it would bring to the people watching.</p>
+        </div>
+        <div class="performance-grid">
+          <div class="card performance-card">
+
+            <h3 data-i18n="brands.everydayTitle">Something I'd actually use</h3>
+            <p data-i18n="brands.everydayText">I like being able to show how a product fits into my life, whether I've used it for years or just discovered it.</p>
+          </div>
+          <div class="card performance-card">
+
+            <h3 data-i18n="brands.impactTitle">The brand's choices</h3>
+            <p data-i18n="brands.impactText">I look at how a brand works and what it stands for. I rule out fast-fashion partnerships.</p>
+          </div>
+          <div class="card performance-card performance-card-wide"    >
+
+            <h3 data-i18n="brands.crueltyTitle">Vegan choices</h3>
+            <p data-i18n="brands.crueltyText">Being vegan shapes what I promote. Where relevant, I look at ingredients, production practices and the brand's approach to animal testing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="section" >
+      <div class="container">
         <div class="instagram-preview card">
-
           <div>
-
-            <span
-              class="section-tag"
-              data-i18n="insights.tag"
-            >
-              The numbers
-            </span>
-
-            <h2 data-i18n="insights.title">
-              Want to know who's watching?
-            </h2>
-
-            <p data-i18n="insights.text">
-              You can find my latest Instagram and TikTok data —
-              including audience, age, gender, reach and views —
-              on the dedicated insight pages.
-            </p>
-
+            <span class="section-tag" data-i18n="insights.tag">Audience data</span>
+            <h2 data-i18n="insights.title">Who's watching?</h2>
+            <p data-i18n="insights.text">Explore the recorded views, reach and audience breakdowns for each platform.</p>
             <div class="actions">
-
-              <a
-                class="insights-button"
-                href="insta.html"
-                data-i18n="insights.instagram"
-              >
-                Instagram insights
-              </a>
-
-              <a
-                class="insights-button"
-                href="tt.html"
-                data-i18n="insights.tiktok"
-              >
-                TikTok insights
-              </a>
-
+              <a class="insights-button" href="insta.html" data-i18n="insights.instagram">Instagram insights</a>
+              <a class="insights-button" href="tt.html" data-i18n="insights.tiktok">TikTok insights</a>
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =====================================================
-         CONTACT
-         ===================================================== -->
-
-    <section
-      id="contact"
-      class="section"
-    >
-
+    <section id="contact" class="section" >
       <div class="container">
-
         <div class="contact-box">
-
           <div>
-
-            <span
-              class="section-tag"
-              data-i18n="contact.tag"
-            >
-              Let's work together
-            </span>
-
-            <h2 data-i18n="contact.title">
-              Do you think your brand could fit into my world?
-            </h2>
-
-            <p data-i18n="contact.text">
-              If you think your brand, product or idea could genuinely
-              work with my content and my community, tell me about it.
-              I'd love to see what we could create together.
-            </p>
-
+            <span class="section-tag" data-i18n="contact.tag">Contact</span>
+            <h2 data-i18n="contact.title">What are you working on?</h2>
+            <p data-i18n="contact.text">Tell me about your brand, the project and when you'd like it to go live. If you have a brief, send it over.</p>
             <div class="actions">
-
-              <a
-                href="mailto:martacazzincollab@gmail.com"
-                class="btn btn-primary"
-                data-i18n="contact.button"
-              >
-                Get in touch
-              </a>
-
+              <a href="mailto:martacazzincollab@gmail.com" class="btn btn-primary" data-i18n="contact.button">Email me</a>
             </div>
-
           </div>
-
-
           <div class="socials">
-
-            <a
-              href="https://instagram.com/mvrtva"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social"
-            >
+            <a href="https://instagram.com/mvrtva" target="_blank" rel="noopener noreferrer" class="social"     >
               Instagram · @mvrtva
             </a>
-
-            <a
-              href="https://tiktok.com/@cazzinmarta"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social"
-            >
+            <a href="https://tiktok.com/@cazzinmarta" target="_blank" rel="noopener noreferrer" class="social"     >
               TikTok · @cazzinmarta
             </a>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
-
-
   </main>
-
-
-  <!-- =====================================================
-       FOOTER
-       ===================================================== -->
-
   <footer class="site-footer">
-
     <div class="container footer-inner">
-
-      <p>
-        © Marta Cazzin 2026
-      </p>
-
-      <div
-        class="footer-note"
-        data-i18n="footer.note"
-      >
-        Amica, we should talk about this.
-      </div>
-
+      <small>© Marta Cazzin 2026</small>
+      <a href="#" data-i18n="footer.top">Back to top ↑</a>
     </div>
-
   </footer>
-
-
-</div>
-
-
-<!-- ==========================================================
-     TRANSLATIONS
-     ========================================================== -->
-
-<script>
-
-const translations = {
-
-  /* ========================================================
-     ENGLISH
-     ======================================================== */
-
-  en: {
-
-    "nav.about":
-      "About me",
-
-    "nav.brandFit":
-      "Brand fit",
-
-    "nav.collaborations":
-      "Collaborations",
-
-    "nav.instagram":
-      "Instagram insights",
-
-    "nav.tiktok":
-      "TikTok insights",
-
-    "nav.contact":
-      "Contact",
-
-
-    "hero.eyebrow":
-      "Content Creator · Media Kit 2026",
-
-    "hero.title":
-      "It usually starts with “Amica…”",
-
-    "hero.text":
-      "I'm Marta, an Italian content creator with a predominantly female community. I talk about relationships, being a woman, social expectations, beauty and all those everyday things that somehow turn into a conversation. My videos are a lot like me: direct, personal and always open to different points of view.",
-
-    "hero.audience":
-      "Meet my community",
-
-    "hero.collaborate":
-      "Let's work together",
-
-
-    "performance.tag":
-      "At a glance",
-
-    "performance.title":
-      "More than an audience, a community that talks back",
-
-    "performance.text":
-      "My community is predominantly female and based in Italy. Across TikTok and Instagram, my content also reaches people who don't follow me yet — and very often turns into conversations in the comments.",
-
-    "performance.tiktok":
-      "TikTok followers",
-
-    "performance.instagram":
-      "Instagram followers",
-
-    "performance.views":
-      "Recent views across Instagram and TikTok",
-
-    "performance.female":
-      "Female audience across my recent Instagram and TikTok insights",
-
-    "performance.instagramButton":
-      "Instagram insights",
-
-    "performance.tiktokButton":
-      "TikTok insights",
-
-
-    "about.tag":
-      "Hi, I'm Marta",
-
-    "about.title":
-      "And yes, I really do call my community “amica”.",
-
-    "about.text":
-      "My content comes from the kind of conversations I'd have with a friend. Sometimes we talk about relationships, sometimes about being a woman, and sometimes about something completely normal that makes me stop and think: wait, why have we always accepted this as normal?",
-
-    "about.item1":
-      "I talk about things I've experienced, things I think about and situations that are part of everyday life.",
-
-    "about.item2":
-      "I'm pretty direct about what I think, but I don't expect everyone to agree with me. Actually, I like it when different experiences and opinions enter the conversation.",
-
-    "about.item3":
-      "For me, a video doesn't really end when I post it. Very often the most interesting part continues in the comments, shares and conversations with my community.",
-
-
-    "audience.tag":
-      "My community",
-
-    "audience.title":
-      "Predominantly female. Young. Mostly Italian.",
-
-    "audience.text":
-      "Most of my community is made up of young women in Italy, especially between 18 and 34. They're not just numbers on an insights page: they comment, tell me their stories, disagree with me, share their experiences and make the conversation bigger.",
-
-
-    "content.tag":
-      "My content",
-
-    "content.title":
-      "I talk about the things we'd probably talk about between friends.",
-
-    "content.text":
-      "Most of my ideas start with something I've experienced, noticed or questioned. If it makes me think “we should talk about this”, there's a good chance it will become a video.",
-
-    "content.whatTitle":
-      "What I talk about",
-
-    "content.whatText":
-      "Relationships, female experiences, social expectations, body image, self-confidence, beauty, lifestyle and everyday situations. Basically, all those things that can start with a simple thought and somehow turn into a much bigger conversation.",
-
-    "content.howTitle":
-      "How I talk about it",
-
-    "content.howText":
-      "Like I would with a friend. I'm direct, personal and I say what I think, but my point of view is never meant to be the only one. I like creating content that gives people something to talk about — even when they don't agree with me.",
-
-
-    "brands.tag":
-      "What I look for in a brand",
-
-    "brands.title":
-      "If I wouldn't recommend it to a friend, I wouldn't recommend it to my community either.",
-
-    "brands.text":
-      "I don't want a collaboration to feel like a random ad in the middle of my content. I prefer working with brands, products and services that actually make sense for me and that I can talk about without suddenly sounding like a different person.",
-
-    "brands.everydayTitle":
-      "Something I'd actually use",
-
-    "brands.everydayText":
-      "The easiest collaborations are with brands I already know and use. But I also love discovering something new when it's genuinely useful, interesting or simply something I can see becoming part of my everyday life.",
-
-    "brands.impactTitle":
-      "Values matter too",
-
-    "brands.impactText":
-      "I care about what I'm recommending, not just how it looks on camera. I pay attention to the choices and impact of the brands I work with, which is also why I don't accept collaborations with fast-fashion brands.",
-
-    "brands.crueltyTitle":
-      "Being vegan is part of my choices",
-
-    "brands.crueltyText":
-      "I've been vegan for years, so naturally this also affects the products and brands I choose to promote. When relevant, I pay attention to ingredients, cruelty-free practices and how a product is made before deciding whether it makes sense for me.",
-
-
-    "services.tag":
-      "How we can work together",
-
-    "services.title":
-      "One video, a campaign or something longer-term.",
-
-    "services.text":
-      "Every collaboration is different. I'm happy to find the format that works best for the brand while still feeling natural for my content and my community.",
-
-    "services.socialTitle":
-      "TikTok, Reels & Stories",
-
-    "services.socialText":
-      "Content created for my TikTok and Instagram channels, with the product or brand integrated naturally into the way I usually communicate.",
-
-    "services.ugcTitle":
-      "UGC & branded content",
-
-    "services.ugcText":
-      "Short-form content created for the brand's own social channels and digital campaigns, while keeping my personal and conversational style.",
-
-    "services.longTitle":
-      "Long-term partnerships",
-
-    "services.longText":
-      "I especially like collaborations that don't stop after one post. When I genuinely like and use something, working together over time makes the partnership feel much more natural to me and to my community.",
-
-    "services.eventsTitle":
-      "Events & experiences",
-
-    "services.eventsText":
-      "Events, launches, trips and brand experiences that I can share naturally through my content and bring my community along with me.",
-
-
-    "collabs.tag":
-      "Some of my collaborations",
-
-    "collabs.title":
-      "Brands I've worked with",
-
-    "collabs.text":
-      "Some of the brands I've had the chance to work with and bring into my content.",
-
-
-    "insights.tag":
-      "The numbers",
-
-    "insights.title":
-      "Want to know who's watching?",
-
-    "insights.text":
-      "You can find my latest Instagram and TikTok data — including audience, age, gender, reach and views — on the dedicated insight pages.",
-
-    "insights.instagram":
-      "Instagram insights",
-
-    "insights.tiktok":
-      "TikTok insights",
-
-
-    "contact.tag":
-      "Let's work together",
-
-    "contact.title":
-      "Do you think your brand could fit into my world?",
-
-    "contact.text":
-      "If you think your brand, product or idea could genuinely work with my content and my community, tell me about it. I'd love to see what we could create together.",
-
-    "contact.button":
-      "Get in touch",
-
-
-    "footer.note":
-      "Amica, we should talk about this."
-
-  },
-
-
-  /* ========================================================
-     ITALIANO
-     ======================================================== */
-
-  it: {
-
-    "nav.about":
-      "Chi sono",
-
-    "nav.brandFit":
-      "Brand fit",
-
-    "nav.collaborations":
-      "Collaborazioni",
-
-    "nav.instagram":
-      "Insight Instagram",
-
-    "nav.tiktok":
-      "Insight TikTok",
-
-    "nav.contact":
-      "Contatti",
-
-
-    "hero.eyebrow":
-      "Content Creator · Media Kit 2026",
-
-    "hero.title":
-      "Di solito inizia tutto con “Amica…”",
-
-    "hero.text":
-      "Sono Marta, una content creator italiana con una community prevalentemente femminile. Parlo di relazioni, dell'essere donna, aspettative sociali, beauty e di tutte quelle cose della vita quotidiana che, in qualche modo, diventano una conversazione. I miei video mi assomigliano molto: sono diretti, personali e sempre aperti a punti di vista diversi.",
-
-    "hero.audience":
-      "Conosci la mia community",
-
-    "hero.collaborate":
-      "Lavoriamo insieme",
-
-
-    "performance.tag":
-      "In breve",
-
-    "performance.title":
-      "Più che un pubblico, una community che partecipa",
-
-    "performance.text":
-      "La mia community è prevalentemente femminile e italiana. Su TikTok e Instagram i miei contenuti raggiungono anche tantissime persone che ancora non mi seguono e, molto spesso, diventano vere e proprie conversazioni nei commenti.",
-
-    "performance.tiktok":
-      "Follower su TikTok",
-
-    "performance.instagram":
-      "Follower su Instagram",
-
-    "performance.views":
-      "Visualizzazioni recenti tra Instagram e TikTok",
-
-    "performance.female":
-      "Pubblico femminile secondo i miei insight recenti di Instagram e TikTok",
-
-    "performance.instagramButton":
-      "Insight Instagram",
-
-    "performance.tiktokButton":
-      "Insight TikTok",
-
-
-    "about.tag":
-      "Ciao, sono Marta",
-
-    "about.title":
-      "E sì, chiamo davvero la mia community “amica”.",
-
-    "about.text":
-      "I miei contenuti nascono dalle stesse conversazioni che avrei con un'amica. A volte parliamo di relazioni, altre dell'essere donna e altre ancora di qualcosa di completamente normale che mi fa fermare e pensare: aspetta, ma perché abbiamo sempre considerato normale questa cosa?",
-
-    "about.item1":
-      "Parlo di cose che ho vissuto, di pensieri che mi passano per la testa e di situazioni che fanno parte della vita di tutti i giorni.",
-
-    "about.item2":
-      "Sono abbastanza diretta su quello che penso, ma non mi aspetto che tutti siano d'accordo con me. Anzi, mi piace quando nella conversazione entrano esperienze e opinioni diverse.",
-
-    "about.item3":
-      "Per me un video non finisce davvero quando lo pubblico. Molto spesso la parte più interessante continua nei commenti, nelle condivisioni e nelle conversazioni con la mia community.",
-
-
-    "audience.tag":
-      "La mia community",
-
-    "audience.title":
-      "Prevalentemente femminile. Giovane. Soprattutto italiana.",
-
-    "audience.text":
-      "La maggior parte della mia community è composta da giovani donne in Italia, soprattutto tra i 18 e i 34 anni. Ma per me non sono solo numeri negli insight: commentano, mi raccontano le loro storie, non sono d'accordo con me, condividono le loro esperienze e rendono la conversazione ancora più grande.",
-
-
-    "content.tag":
-      "I miei contenuti",
-
-    "content.title":
-      "Parlo delle cose di cui probabilmente parleremmo tra amiche.",
-
-    "content.text":
-      "La maggior parte delle mie idee nasce da qualcosa che ho vissuto, notato o messo in discussione. Se mi viene da pensare “dobbiamo parlare di questa cosa”, probabilmente diventerà un video.",
-
-    "content.whatTitle":
-      "Di cosa parlo",
-
-    "content.whatText":
-      "Relazioni, esperienze femminili, aspettative sociali, rapporto con il proprio corpo, autostima, beauty, lifestyle e situazioni della vita quotidiana. Insomma, tutte quelle cose che possono partire da un pensiero semplicissimo e trasformarsi in una conversazione molto più grande.",
-
-    "content.howTitle":
-      "Come ne parlo",
-
-    "content.howText":
-      "Come farei con un'amica. Sono diretta, personale e dico quello che penso, ma il mio punto di vista non vuole mai essere l'unico possibile. Mi piace creare contenuti che diano alle persone qualcosa di cui parlare, anche quando non sono d'accordo con me.",
-
-
-    "brands.tag":
-      "Cosa cerco in un brand",
-
-    "brands.title":
-      "Se non lo consiglierei a un'amica, non lo consiglierei nemmeno alla mia community.",
-
-    "brands.text":
-      "Non voglio che una collaborazione sembri una pubblicità messa a caso in mezzo ai miei contenuti. Preferisco lavorare con brand, prodotti e servizi che abbiano davvero senso per me e di cui possa parlare senza sembrare improvvisamente un'altra persona.",
-
-    "brands.everydayTitle":
-      "Qualcosa che userei davvero",
-
-    "brands.everydayText":
-      "Le collaborazioni più semplici sono quelle con brand che già conosco e utilizzo. Ma mi piace anche scoprire qualcosa di nuovo quando è davvero utile, interessante o semplicemente qualcosa che riesco a immaginare nella mia quotidianità.",
-
-    "brands.impactTitle":
-      "Anche i valori contano",
-
-    "brands.impactText":
-      "Mi interessa quello che sto consigliando, non soltanto come appare in video. Faccio attenzione alle scelte e all'impatto dei brand con cui collaboro ed è anche per questo che non accetto collaborazioni con brand di fast fashion.",
-
-    "brands.crueltyTitle":
-      "Essere vegana fa parte delle mie scelte",
-
-    "brands.crueltyText":
-      "Sono vegana da anni e, naturalmente, questo influenza anche i prodotti e i brand che scelgo di promuovere. Quando è rilevante, faccio attenzione agli ingredienti, alle pratiche cruelty-free e a come viene realizzato un prodotto prima di decidere se ha senso per me.",
-
-
-    "services.tag":
-      "Come possiamo lavorare insieme",
-
-    "services.title":
-      "Un video, una campagna o qualcosa di più continuativo.",
-
-    "services.text":
-      "Ogni collaborazione è diversa. Mi piace trovare il formato più adatto al brand senza perdere quello che rende naturali i miei contenuti e il rapporto con la mia community.",
-
-    "services.socialTitle":
-      "TikTok, Reels & Stories",
-
-    "services.socialText":
-      "Contenuti creati per i miei canali TikTok e Instagram, integrando il prodotto o il brand in modo naturale nel mio modo di comunicare.",
-
-    "services.ugcTitle":
-      "UGC & branded content",
-
-    "services.ugcText":
-      "Contenuti brevi creati per i canali social e le campagne digitali del brand, mantenendo il mio stile personale e conversazionale.",
-
-    "services.longTitle":
-      "Collaborazioni a lungo termine",
-
-    "services.longText":
-      "Mi piacciono soprattutto le collaborazioni che non finiscono dopo un singolo post. Quando qualcosa mi piace davvero e lo utilizzo, continuare a lavorare insieme nel tempo rende la collaborazione molto più naturale sia per me che per la mia community.",
-
-    "services.eventsTitle":
-      "Eventi & esperienze",
-
-    "services.eventsText":
-      "Eventi, lanci, viaggi ed esperienze con i brand che posso raccontare in modo naturale attraverso i miei contenuti, portando con me anche la mia community.",
-
-
-    "collabs.tag":
-      "Alcune collaborazioni",
-
-    "collabs.title":
-      "Brand con cui ho collaborato",
-
-    "collabs.text":
-      "Alcuni dei brand con cui ho avuto il piacere di lavorare e che ho portato nei miei contenuti.",
-
-
-    "insights.tag":
-      "I numeri",
-
-    "insights.title":
-      "Vuoi sapere chi mi guarda?",
-
-    "insights.text":
-      "Nelle pagine dedicate trovi i miei dati più recenti di Instagram e TikTok, tra cui pubblico, età, genere, reach e visualizzazioni.",
-
-    "insights.instagram":
-      "Insight Instagram",
-
-    "insights.tiktok":
-      "Insight TikTok",
-
-
-    "contact.tag":
-      "Lavoriamo insieme",
-
-    "contact.title":
-      "Pensi che il tuo brand possa entrare nel mio mondo?",
-
-    "contact.text":
-      "Se pensi che il tuo brand, prodotto o progetto possa funzionare davvero con i miei contenuti e con la mia community, raccontamelo. Mi piacerebbe scoprire cosa potremmo creare insieme.",
-
-    "contact.button":
-      "Contattami",
-
-
-    "footer.note":
-      "Amica, dobbiamo parlare di questa cosa."
-
-  }
-
-};
-
-
-/* ==========================================================
-   LANGUAGE FUNCTION
-   ========================================================== */
-
-function setLanguage(language) {
-
-  if (!translations[language]) {
-    language = "en";
-  }
-
-  const dictionary = translations[language];
-
-  document
-    .querySelectorAll("[data-i18n]")
-    .forEach((element) => {
-
-      const key = element.dataset.i18n;
-
-      if (dictionary[key] !== undefined) {
-        element.textContent = dictionary[key];
-      }
-
-    });
-
-
-  /* Update HTML language */
-
-  document.documentElement.lang = language;
-
-
-  /* Update language buttons */
-
-  document
-    .querySelectorAll(".language-btn")
-    .forEach((button) => {
-
-      const isActive =
-        button.dataset.language === language;
-
-      button.classList.toggle(
-        "active",
-        isActive
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        isActive ? "true" : "false"
-      );
-
-    });
-
-
-  /* Save selected language */
-
-  localStorage.setItem(
-    "martaMediaKitLanguage",
-    language
-  );
-
-
-  /* Update title and meta description */
-
-  const metaDescription =
-    document.querySelector('meta[name="description"]');
-
-  if (language === "it") {
-
-    document.title =
-      "Marta Cazzin – Media Kit Content Creator";
-
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Marta Cazzin – Media Kit 2026. Content creator italiana con una community prevalentemente femminile su TikTok e Instagram. Contenuti diretti e personali su relazioni, esperienze femminili, aspettative sociali, beauty e vita quotidiana."
-      );
-    }
-
-  } else {
-
-    document.title =
-      "Marta Cazzin – Content Creator Media Kit";
-
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Marta Cazzin – Media Kit 2026. Italian content creator with a predominantly female community across TikTok and Instagram, creating direct and personal content around relationships, female experiences, social expectations, beauty and everyday life."
-      );
-    }
-
-  }
-
-}
-
-
-/* ==========================================================
-   BUTTON EVENTS
-   ========================================================== */
-
-document
-  .querySelectorAll(".language-btn")
-  .forEach((button) => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        setLanguage(
-          button.dataset.language
-        );
-
-      }
-    );
-
-  });
-
-
-/* ==========================================================
-   INITIAL LANGUAGE
-   ========================================================== */
-
-const savedLanguage =
-  localStorage.getItem(
-    "martaMediaKitLanguage"
-  );
-
-setLanguage(
-  savedLanguage === "it"
-    ? "it"
-    : "en"
-);
-
-</script>
-
 </body>
 </html>

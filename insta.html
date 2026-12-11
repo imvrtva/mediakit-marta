@@ -3,828 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
   <title>Instagram Insights | Marta Cazzin</title>
-
-  <meta
-    name="description"
-    content="Instagram insights for Marta Cazzin based on the latest 30-day analytics."
-  />
-
+  <meta name="description" content="Instagram insights for Marta Cazzin based on the latest 30-day analytics." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  >
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <script src="insta.js" defer></script>
+  <script src="insights-live.js" defer></script>
 </head>
-
-<body>
-
+<body class="insights-page" data-insights-platform="instagram">
 <div class="site">
-
-  <div class="bg-blur bg-blur-1" aria-hidden="true"></div>
-  <div class="bg-blur bg-blur-2" aria-hidden="true"></div>
-
-
-  <!-- =========================
-       HEADER
-       ========================= -->
-
   <header class="site-header">
-
     <div class="container header-inner">
-
       <a class="brand" href="index.html">
-        Marta <strong>Cazzin</strong>
-      </a>
-
+        Marta <strong>Cazzin</strong></a>
       <nav class="nav">
         <a href="index.html">Homepage</a>
-        <a href="insta.html">Instagram insights</a>
+        <a href="insta.html" aria-current="page">Instagram insights</a>
         <a href="tt.html">TikTok insights</a>
         <a href="index.html#contact" class="btn btn-primary">
           Contact
         </a>
       </nav>
-
     </div>
-
   </header>
-
-
-  <!-- =========================
-       CONTENT
-       ========================= -->
-
   <main class="container ig-page">
-
-
-    <!-- HERO -->
-
     <section class="section ig-hero-clean">
-
       <span class="section-tag">
         Instagram insights
       </span>
-
       <h1>@mvrtva insights</h1>
-
       <p id="period"></p>
-
     </section>
-
-
-    <!-- =========================
-         MAIN METRICS
-         ========================= -->
-
+    <section class="live-insights" data-live-insights hidden aria-labelledby="latest-insights">
+      <h2 id="latest-insights">Latest insights</h2>
+      <p>Updated <time></time></p>
+      <p data-live-period></p>
+      <dl class="live-insights-grid"></dl>
+    </section>
+    <h2 class="historical-insights-title">Historical snapshot</h2>
     <section class="ig-metrics-grid">
-
       <article class="ig-main-card dark">
-
         <span>Total views</span>
-
         <h2 id="totalViews"></h2>
-
         <p>
           <span id="accountsReached"></span>
           accounts reached
         </p>
-
       </article>
-
-
       <article class="ig-main-card">
-
         <span>Total interactions</span>
-
         <h2 id="totalInteractions"></h2>
-
         <p>
           Last 30 days
         </p>
-
       </article>
-
-
       <article class="ig-main-card">
-
         <span>Followers</span>
-
         <h2 id="followers"></h2>
-
         <p id="followerGrowth"></p>
-
       </article>
-
     </section>
-
-
-    <!-- =========================
-         VIEWS
-         ========================= -->
-
     <section class="ig-two-col">
-
-
-      <!-- VIEWS BY CONTENT -->
-
       <article class="ig-card-clean">
-
         <div class="ig-card-head">
-
           <span class="section-tag">
             Views
           </span>
-
           <h3>
             Views by content type
           </h3>
-
         </div>
-
-        <div
-          class="ig-bars-clean"
-          id="viewsByContent"
-        ></div>
-
+        <div class="ig-bars-clean" id="viewsByContent"   ></div>
       </article>
-
-
-      <!-- VIEWS BY AUDIENCE -->
-
       <article class="ig-card-clean">
-
         <div class="ig-card-head">
-
           <span class="section-tag">
             Discovery
           </span>
-
           <h3>
             Views by audience
           </h3>
-
         </div>
-
-        <div
-          class="ig-bars-clean"
-          id="viewsByAudience"
-        ></div>
-
+        <div class="ig-bars-clean" id="viewsByAudience"   ></div>
       </article>
-
     </section>
-
-
-    <!-- =========================
-         INTERACTIONS
-         ========================= -->
-
     <section class="ig-two-col">
-
-
-      <!-- INTERACTIONS BY CONTENT -->
-
       <article class="ig-card-clean">
-
         <div class="ig-card-head">
-
           <span class="section-tag">
             Engagement
           </span>
-
           <h3>
             Interactions by content type
           </h3>
-
         </div>
-
-        <div
-          class="ig-bars-clean"
-          id="interactionsByContent"
-        ></div>
-
+        <div class="ig-bars-clean" id="interactionsByContent"   ></div>
       </article>
-
-
-      <!-- PERFORMANCE HIGHLIGHT -->
-
       <article class="ig-card-clean">
-
         <div class="ig-card-head">
-
           <span class="section-tag">
             Performance
           </span>
-
           <h3>
             Audience discovery
           </h3>
-
         </div>
-
         <div class="ig-number-list">
-
           <div>
             <span>Non-follower views</span>
             <strong id="nonFollowerHighlight"></strong>
           </div>
-
           <div>
             <span>Accounts reached</span>
             <strong id="reachHighlight"></strong>
           </div>
-
           <div>
             <span>Net follower growth</span>
             <strong id="netFollowers"></strong>
           </div>
-
         </div>
-
       </article>
-
     </section>
-
-
-    <!-- =========================
-         AUDIENCE
-         ========================= -->
-
     <section class="ig-two-col">
-
-
-      <!-- COUNTRIES -->
-
       <article class="ig-card-clean">
-
         <div class="ig-card-head">
-
           <span class="section-tag">
             Top locations
           </span>
-
           <h3>
             Countries
           </h3>
-
         </div>
-
-        <div
-          class="ig-bars-clean"
-          id="countries"
-        ></div>
-
+        <div class="ig-bars-clean" id="countries"   ></div>
       </article>
-
-
-      <!-- GENDER -->
-
       <article class="ig-card-clean">
-
         <div class="ig-card-head">
-
           <span class="section-tag">
             Audience
           </span>
-
           <h3>
             Gender split
           </h3>
-
         </div>
-
-        <div
-          class="ig-bars-clean"
-          id="gender"
-        ></div>
-
+        <div class="ig-bars-clean" id="gender"   ></div>
       </article>
-
     </section>
-
-
-    <!-- =========================
-         AGE
-         ========================= -->
-
     <section class="ig-card-clean">
-
       <div class="ig-card-head">
-
         <span class="section-tag">
           Age range
         </span>
-
         <h3>
           Audience by age
         </h3>
-
       </div>
-
-      <div
-        class="ig-bars-clean"
-        id="age"
-      ></div>
-
+      <div class="ig-bars-clean" id="age"  ></div>
     </section>
-
-
   </main>
-
 </div>
-
-
-<!-- ==========================================================
-     INSTAGRAM DATA
-
-     ↓↓↓ IN FUTURE, UPDATE ONLY THIS SECTION ↓↓↓
-
-     Everything else is calculated automatically.
-     ========================================================== -->
-
-<script>
-
-const instagramData = {
-
-
-  /* ==============================
-     PERIOD
-     ============================== */
-
-  period: "Last 30 days",
-
-
-  /* ==============================
-     OVERVIEW
-     ============================== */
-
-  overview: {
-
-    views: 894585,
-
-    accountsReached: 327986,
-
-    interactions: 75811,
-
-    followers: 48848,
-
-    followerGrowth: 1.2,
-
-    netFollowers: 583
-
-  },
-
-
-  /* ==============================
-     VIEWS BY CONTENT TYPE
-
-     Insert the NUMBERS shown
-     directly by Instagram.
-     ============================== */
-
-  viewsByContent: {
-
-    Reels: 583732,
-
-    Stories: 182193,
-
-    Posts: 125050
-
-  },
-
-
-  /* ==============================
-     VIEWS BY AUDIENCE
-
-     Insert the percentages.
-     ============================== */
-
-  viewsByAudience: {
-
-    Followers: 33.3,
-
-    "Non-followers": 66.7
-
-  },
-
-
-  /* ==============================
-     INTERACTIONS BY CONTENT
-
-     Insert the NUMBERS shown
-     directly by Instagram.
-     ============================== */
-
-  interactionsByContent: {
-
-    Reels: 68183,
-
-    Posts: 3990,
-
-    Stories: 3635
-
-  },
-
-
-  /* ==============================
-     COUNTRIES
-     ============================== */
-
-  countries: {
-
-    Italy: 97.4,
-
-    Switzerland: 0.6,
-
-    Germany: 0.2,
-
-    Morocco: 0.1,
-
-    Romania: 0.1
-
-  },
-
-
-  /* ==============================
-     GENDER
-     ============================== */
-
-  gender: {
-
-    Women: 73.3,
-
-    Men: 26.7
-
-  },
-
-
-  /* ==============================
-     AGE
-     ============================== */
-
-  age: {
-
-    "13–17": 12.6,
-
-    "18–24": 38.4,
-
-    "25–34": 30.4,
-
-    "35–44": 8.0,
-
-    "45–54": 6.0,
-
-    "55–64": 2.6,
-
-    "65+": 2.1
-
-  }
-
-};
-
-
-
-/* ==========================================================
-   DON'T EDIT BELOW THIS LINE
-   ========================================================== */
-
-
-/* ------------------------------
-   FORMATTING
-   ------------------------------ */
-
-const formatNumber = (number) => {
-
-  return new Intl.NumberFormat("en-US").format(number);
-
-};
-
-
-const formatPercent = (number) => {
-
-  return `${Number(number).toFixed(1)}%`;
-
-};
-
-
-
-/* ------------------------------
-   BASIC DATA
-   ------------------------------ */
-
-document.getElementById("period").textContent =
-  `Data based on the ${instagramData.period.toLowerCase()}`;
-
-
-document.getElementById("totalViews").textContent =
-  formatNumber(instagramData.overview.views);
-
-
-document.getElementById("accountsReached").textContent =
-  formatNumber(instagramData.overview.accountsReached);
-
-
-document.getElementById("totalInteractions").textContent =
-  formatNumber(instagramData.overview.interactions);
-
-
-document.getElementById("followers").textContent =
-  formatNumber(instagramData.overview.followers);
-
-
-document.getElementById("followerGrowth").textContent =
-  `+${instagramData.overview.followerGrowth}% in the last 30 days`;
-
-
-document.getElementById("netFollowers").textContent =
-  `+${formatNumber(instagramData.overview.netFollowers)}`;
-
-
-document.getElementById("reachHighlight").textContent =
-  formatNumber(instagramData.overview.accountsReached);
-
-
-
-/* ------------------------------
-   GENERATE PERCENTAGE BARS
-   ------------------------------ */
-
-function createPercentageBars(
-  elementId,
-  data,
-  highlight = null
-) {
-
-  const container =
-    document.getElementById(elementId);
-
-  container.innerHTML = "";
-
-
-  Object.entries(data).forEach(
-    ([label, value]) => {
-
-      const item =
-        document.createElement("div");
-
-
-      const isHighlighted =
-        label === highlight;
-
-
-      item.innerHTML = `
-
-        <p>
-
-          <span>${label}</span>
-
-          <strong>
-            ${formatPercent(value)}
-          </strong>
-
-        </p>
-
-        <div class="ig-track-clean ${isHighlighted ? "purple" : ""}">
-
-          <i style="width:${Math.min(value, 100)}%"></i>
-
-        </div>
-
-      `;
-
-
-      container.appendChild(item);
-
-    }
-  );
-
-}
-
-
-
-/* ------------------------------
-   GENERATE ABSOLUTE-VALUE BARS
-
-   The largest value becomes 100%
-   visually.
-
-   The actual number is displayed
-   on the right.
-   ------------------------------ */
-
-function createNumberBars(
-  elementId,
-  data,
-  total,
-  label
-) {
-
-  const container =
-    document.getElementById(elementId);
-
-  container.innerHTML = "";
-
-
-  Object.entries(data).forEach(
-    ([name, value]) => {
-
-
-      /*
-       Percentage of total.
-
-       Example:
-
-       Reels:
-       583732 / 894585 = 65.25%
-      */
-
-      const percentage =
-        total > 0
-          ? (value / total) * 100
-          : 0;
-
-
-      const item =
-        document.createElement("div");
-
-
-      item.innerHTML = `
-
-        <p>
-
-          <span>${name}</span>
-
-          <strong>
-
-            ${formatPercent(percentage)}
-            ·
-            ${formatNumber(value)}
-            ${label}
-
-          </strong>
-
-        </p>
-
-
-        <div class="ig-track-clean">
-
-          <i
-            style="width:${Math.min(
-              percentage,
-              100
-            )}%"
-          ></i>
-
-        </div>
-
-      `;
-
-
-      container.appendChild(item);
-
-    }
-  );
-
-}
-
-
-
-/* ------------------------------
-   VIEWS BY CONTENT
-   ------------------------------ */
-
-createNumberBars(
-
-  "viewsByContent",
-
-  instagramData.viewsByContent,
-
-  instagramData.overview.views,
-
-  "views"
-
-);
-
-
-
-/* ------------------------------
-   VIEWS BY AUDIENCE
-   ------------------------------ */
-
-createPercentageBars(
-
-  "viewsByAudience",
-
-  instagramData.viewsByAudience,
-
-  "Non-followers"
-
-);
-
-
-
-/* ------------------------------
-   INTERACTIONS BY CONTENT
-   ------------------------------ */
-
-createNumberBars(
-
-  "interactionsByContent",
-
-  instagramData.interactionsByContent,
-
-  instagramData.overview.interactions,
-
-  "interactions"
-
-);
-
-
-
-/* ------------------------------
-   COUNTRIES
-   ------------------------------ */
-
-createPercentageBars(
-
-  "countries",
-
-  instagramData.countries,
-
-  "Italy"
-
-);
-
-
-
-/* ------------------------------
-   GENDER
-   ------------------------------ */
-
-createPercentageBars(
-
-  "gender",
-
-  instagramData.gender,
-
-  "Women"
-
-);
-
-
-
-/* ------------------------------
-   AGE
-   ------------------------------ */
-
-createPercentageBars(
-
-  "age",
-
-  instagramData.age,
-
-  "18–24"
-
-);
-
-
-
-/* ------------------------------
-   NON-FOLLOWER HIGHLIGHT
-   ------------------------------ */
-
-const nonFollowerPercentage =
-  instagramData.viewsByAudience["Non-followers"];
-
-
-const nonFollowerViews =
-  Math.round(
-
-    instagramData.overview.views *
-
-    nonFollowerPercentage /
-
-    100
-
-  );
-
-
-document.getElementById(
-  "nonFollowerHighlight"
-).textContent =
-
-  `${formatPercent(nonFollowerPercentage)}
-   · ${formatNumber(nonFollowerViews)} views`;
-
-
-</script>
-
-
 </body>
 </html>
