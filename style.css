@@ -188,3 +188,6 @@ img { display: block; max-width: 100%; }
 .live-insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-bottom: 0; }
 .live-insights-grid > div { background: var(--paper); padding: 1rem; }
 .live-insights-grid dd { margin: 0; font: 2rem/1.1 var(--display); }
+
+.manual-insights h3 { margin-top: 1.5rem; }
+.historical-insights > summary { cursor: pointer; font-weight: 700; margin-bottom: 1rem; }

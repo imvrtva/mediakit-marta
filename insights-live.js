@@ -26,6 +26,7 @@
         current.querySelector("time").dateTime = data.updatedAt;
         current.querySelector("time").textContent = date.format(new Date(data.updatedAt));
         current.querySelector("time").hidden = false;
+        if (key === "tiktok") current.querySelector("[data-i18n]").dataset.i18n = "performance.tiktokLive";
       }
     }
     const label = document.querySelector("[data-insights-summary]");
