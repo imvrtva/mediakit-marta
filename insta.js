@@ -1,326 +1,58 @@
 const instagramData = {
+  period: "9 Nov – 8 Dec 2026 · 30 days",
+  views: 956587,
+  accountsReached: 252565,
+  followers: 49197,
+  followerGrowth: "+1.2%",
+  netFollowers: "+555",
+  grossFollows: "1,472",
+  viewsByContent: { Reels: 621000, Stories: 272000, Posts: 63000 },
+  interactionsByContent: { Reels: 44000, Stories: 5500, Posts: 2400 },
+  profileActivity: { "Profile visits": "≈13K", "Bio link taps": "121" },
+  countries: { Italy: 97.3, Switzerland: 0.7, Germany: 0.3, Spain: 0.2, France: 0.1 },
+  gender: { Women: 73.4, Men: 26.6 },
+  age: { "13–17": 11.3, "18–24": 38.4, "25–34": 31.2, "35–44": 8.2, "45–54": 6, "55–64": 2.7, "65+": 2.1 },
+};
 
-  period: "Last 30 days",
+const igNumber = new Intl.NumberFormat("en-US");
+const igCompact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const igTotal = breakdown => Object.values(breakdown).reduce((sum, value) => sum + value, 0);
 
-  overview: {
+function setInstagramValue(id, value) {
+  document.getElementById(id).textContent = value;
+}
 
-    views: 894585,
-
-    accountsReached: 327986,
-
-    interactions: 75811,
-
-    followers: 48848,
-
-    followerGrowth: 1.2,
-
-    netFollowers: 583
-
-  },
-
-  viewsByContent: {
-
-    Reels: 583732,
-
-    Stories: 182193,
-
-    Posts: 125050
-
-  },
-
-  viewsByAudience: {
-
-    Followers: 33.3,
-
-    "Non-followers": 66.7
-
-  },
-
-  interactionsByContent: {
-
-    Reels: 68183,
-
-    Posts: 3990,
-
-    Stories: 3635
-
-  },
-
-  countries: {
-
-    Italy: 97.4,
-
-    Switzerland: 0.6,
-
-    Germany: 0.2,
-
-    Morocco: 0.1,
-
-    Romania: 0.1
-
-  },
-
-  gender: {
-
-    Women: 73.3,
-
-    Men: 26.7
-
-  },
-
-  age: {
-
-    "13–17": 12.6,
-
-    "18–24": 38.4,
-
-    "25–34": 30.4,
-
-    "35–44": 8.0,
-
-    "45–54": 6.0,
-
-    "55–64": 2.6,
-
-    "65+": 2.1
-
+function renderInstagramBars(id, data, total) {
+  const container = document.getElementById(id);
+  for (const [label, value] of Object.entries(data)) {
+    const item = document.createElement("div");
+    const width = total ? value / total * 100 : value;
+    const caption = total ? `≈${igCompact.format(value)}` : `${value.toFixed(1)}%`;
+    item.innerHTML = `
+      <p><span>${label}</span><strong>${caption}</strong></p>
+      <div class="ig-track-clean" aria-hidden="true"><i style="width:${width}%"></i></div>
+    `;
+    container.appendChild(item);
   }
-
-};
-
-const formatNumber = (number) => {
-
-  return new Intl.NumberFormat("en-US").format(number);
-
-};
-
-const formatPercent = (number) => {
-
-  return `${Number(number).toFixed(1)}%`;
-
-};
-
-document.getElementById("period").textContent =
-  `Data based on the ${instagramData.period.toLowerCase()}`;
-
-document.getElementById("totalViews").textContent =
-  formatNumber(instagramData.overview.views);
-
-document.getElementById("accountsReached").textContent =
-  formatNumber(instagramData.overview.accountsReached);
-
-document.getElementById("totalInteractions").textContent =
-  formatNumber(instagramData.overview.interactions);
-
-document.getElementById("followers").textContent =
-  formatNumber(instagramData.overview.followers);
-
-document.getElementById("followerGrowth").textContent =
-  `+${instagramData.overview.followerGrowth}% in the last 30 days`;
-
-document.getElementById("netFollowers").textContent =
-  `+${formatNumber(instagramData.overview.netFollowers)}`;
-
-document.getElementById("reachHighlight").textContent =
-  formatNumber(instagramData.overview.accountsReached);
-
-function createPercentageBars(
-  elementId,
-  data,
-  highlight = null
-) {
-
-  const container =
-    document.getElementById(elementId);
-
-  container.innerHTML = "";
-
-  Object.entries(data).forEach(
-    ([label, value]) => {
-
-      const item =
-        document.createElement("div");
-
-      const isHighlighted =
-        label === highlight;
-
-      item.innerHTML = `
-
-        <p>
-
-          <span>${label}</span>
-
-          <strong>
-            ${formatPercent(value)}
-          </strong>
-
-        </p>
-
-        <div class="ig-track-clean ${isHighlighted ? "purple" : ""}">
-
-          <i style="width:${Math.min(value, 100)}%"></i>
-
-        </div>
-
-      `;
-
-      container.appendChild(item);
-
-    }
-  );
-
 }
 
-function createNumberBars(
-  elementId,
-  data,
-  total,
-  label
-) {
+setInstagramValue("period", instagramData.period);
+setInstagramValue("totalViews", igNumber.format(instagramData.views));
+setInstagramValue("accountsReached", igNumber.format(instagramData.accountsReached));
+setInstagramValue("totalInteractions", `≈${igCompact.format(igTotal(instagramData.interactionsByContent))}`);
+setInstagramValue("followers", igNumber.format(instagramData.followers));
+setInstagramValue("followerGrowth", `${instagramData.followerGrowth} over the previous period`);
+setInstagramValue("netFollowers", instagramData.netFollowers);
+setInstagramValue("grossFollows", instagramData.grossFollows);
+setInstagramValue("reachHighlight", igNumber.format(instagramData.accountsReached));
+renderInstagramBars("viewsByContent", instagramData.viewsByContent, instagramData.views);
+renderInstagramBars("interactionsByContent", instagramData.interactionsByContent, igTotal(instagramData.interactionsByContent));
+renderInstagramBars("countries", instagramData.countries);
+renderInstagramBars("gender", instagramData.gender);
+renderInstagramBars("age", instagramData.age);
 
-  const container =
-    document.getElementById(elementId);
-
-  container.innerHTML = "";
-
-  Object.entries(data).forEach(
-    ([name, value]) => {
-
-      /*
-       Percentage of total.
-
-       Example:
-
-       Reels:
-       583732 / 894585 = 65.25%
-      */
-
-      const percentage =
-        total > 0
-          ? (value / total) * 100
-          : 0;
-
-      const item =
-        document.createElement("div");
-
-      item.innerHTML = `
-
-        <p>
-
-          <span>${name}</span>
-
-          <strong>
-
-            ${formatPercent(percentage)}
-            ·
-            ${formatNumber(value)}
-            ${label}
-
-          </strong>
-
-        </p>
-
-        <div class="ig-track-clean">
-
-          <i
-            style="width:${Math.min(
-              percentage,
-              100
-            )}%"
-          ></i>
-
-        </div>
-
-      `;
-
-      container.appendChild(item);
-
-    }
-  );
-
+for (const [label, value] of Object.entries(instagramData.profileActivity)) {
+  const row = document.createElement("div");
+  row.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+  document.getElementById("profileActivity").appendChild(row);
 }
-
-createNumberBars(
-
-  "viewsByContent",
-
-  instagramData.viewsByContent,
-
-  instagramData.overview.views,
-
-  "views"
-
-);
-
-createPercentageBars(
-
-  "viewsByAudience",
-
-  instagramData.viewsByAudience,
-
-  "Non-followers"
-
-);
-
-createNumberBars(
-
-  "interactionsByContent",
-
-  instagramData.interactionsByContent,
-
-  instagramData.overview.interactions,
-
-  "interactions"
-
-);
-
-createPercentageBars(
-
-  "countries",
-
-  instagramData.countries,
-
-  "Italy"
-
-);
-
-createPercentageBars(
-
-  "gender",
-
-  instagramData.gender,
-
-  "Women"
-
-);
-
-createPercentageBars(
-
-  "age",
-
-  instagramData.age,
-
-  "18–24"
-
-);
-
-const nonFollowerPercentage =
-  instagramData.viewsByAudience["Non-followers"];
-
-const nonFollowerViews =
-  Math.round(
-
-    instagramData.overview.views *
-
-    nonFollowerPercentage /
-
-    100
-
-  );
-
-document.getElementById(
-  "nonFollowerHighlight"
-).textContent =
-
-  `${formatPercent(nonFollowerPercentage)}
-   · ${formatNumber(nonFollowerViews)} views`;

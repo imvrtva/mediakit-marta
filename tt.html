@@ -52,29 +52,6 @@
       <p data-live-period></p>
       <dl class="live-insights-grid"></dl>
     </section>
-    <section class="live-insights manual-insights" aria-labelledby="manual-insights">
-      <h2 id="manual-insights">Account snapshot</h2>
-      <p>10 Nov – 7 Dec 2026 · 28 days · TikTok dashboard</p>
-      <h3>Account performance</h3>
-      <dl class="live-insights-grid">
-        <div><dt>Post views</dt><dd>≈1.1M</dd></div>
-        <div><dt>Profile views</dt><dd>≈15.5K</dd></div>
-        <div><dt>Likes</dt><dd>≈97.9K</dd></div>
-        <div><dt>Comments</dt><dd>≈1.4K</dd></div>
-        <div><dt>Shares</dt><dd>≈4.3K</dd></div>
-      </dl>
-      <h3>Viewer insights</h3>
-      <dl class="live-insights-grid">
-        <div><dt>Unique viewers</dt><dd>≈232.5K</dd></div>
-        <div><dt>New viewers</dt><dd>≈151.2K</dd></div>
-        <div><dt>Women</dt><dd>81%</dd></div>
-        <div><dt>Men</dt><dd>17%</dd></div>
-        <div><dt>Other</dt><dd>2%</dd></div>
-        <div><dt>Traffic from For You</dt><dd>81%</dd></div>
-      </dl>
-    </section>
-    <details class="historical-insights">
-      <summary>View previous snapshot</summary>
     <section class="tt-metrics-grid">
       <article class="tt-main-card dark">
         <span>
@@ -88,20 +65,12 @@
           Total viewers
         </span>
         <h2 id="ttViewers"></h2>
-        <p>
-          <span id="ttNewViewers"></span>
-          new viewers
-        </p>
+        <p id="ttViewersChange"></p>
       </article>
       <article class="tt-main-card">
-        <span>
-          Followers
-        </span>
-        <h2 id="ttFollowers"></h2>
-        <p>
-          <span id="ttNetFollowers"></span>
-          net followers in this period
-        </p>
+        <span>New viewers</span>
+        <h2 id="ttNewViewers"></h2>
+        <p id="ttNewViewersChange"></p>
       </article>
     </section>
     <section class="tt-full">
@@ -137,20 +106,10 @@
       </article>
       <article class="tt-card">
         <div class="tt-card-head">
-          <span class="section-tag">
-            Community
-          </span>
-          <h3>
-            Follower gender
-          </h3>
+          <span class="section-tag">Discovery</span>
+          <h3>Traffic sources</h3>
         </div>
-        <div class="tt-bars" id="ttFollowerGender"   ></div>
-        <div class="tt-audience-highlight">
-          <span>
-            Female followers
-          </span>
-          <strong id="ttFemaleFollowers"></strong>
-        </div>
+        <div class="tt-bars" id="ttTrafficSources"></div>
       </article>
     </section>
     <section class="tt-full">
@@ -190,7 +149,6 @@
         </p>
       </article>
     </section>
-    </details>
   </main>
 </div>
 </body>

@@ -42,40 +42,6 @@
       <p data-live-period></p>
       <dl class="live-insights-grid"></dl>
     </section>
-    <section class="live-insights manual-insights" aria-labelledby="manual-insights">
-      <h2 id="manual-insights">Account snapshot</h2>
-      <p>9 Nov – 8 Dec 2026 · 30 days · Instagram dashboard</p>
-      <h3>Account performance</h3>
-      <dl class="live-insights-grid">
-        <div><dt>Views</dt><dd>956,587</dd></div>
-        <div><dt>Accounts reached</dt><dd>252,565</dd></div>
-        <div><dt>Followers</dt><dd>49,197</dd></div>
-        <div><dt>Net new followers</dt><dd>+555</dd></div>
-        <div><dt>Profile visits</dt><dd>≈13K</dd></div>
-        <div><dt>Bio link taps</dt><dd>121</dd></div>
-      </dl>
-      <h3>Views by format</h3>
-      <dl class="live-insights-grid">
-        <div><dt>Reels</dt><dd>≈621K</dd></div>
-        <div><dt>Stories</dt><dd>≈272K</dd></div>
-        <div><dt>Posts</dt><dd>≈63K</dd></div>
-      </dl>
-      <h3>Interactions by format</h3>
-      <dl class="live-insights-grid">
-        <div><dt>Reels</dt><dd>≈44K</dd></div>
-        <div><dt>Stories</dt><dd>≈5.5K</dd></div>
-        <div><dt>Posts</dt><dd>≈2.4K</dd></div>
-      </dl>
-      <h3>Follower demographics</h3>
-      <dl class="live-insights-grid">
-        <div><dt>Women</dt><dd>73.4%</dd></div>
-        <div><dt>Men</dt><dd>26.6%</dd></div>
-        <div><dt>Aged 18–34</dt><dd>69.6%</dd></div>
-        <div><dt>Based in Italy</dt><dd>97.3%</dd></div>
-      </dl>
-    </section>
-    <details class="historical-insights">
-      <summary>View previous snapshot</summary>
     <section class="ig-metrics-grid">
       <article class="ig-main-card dark">
         <span>Total views</span>
@@ -89,7 +55,7 @@
         <span>Total interactions</span>
         <h2 id="totalInteractions"></h2>
         <p>
-          Last 30 days
+          Approximate total from format breakdown
         </p>
       </article>
       <article class="ig-main-card">
@@ -116,10 +82,10 @@
             Discovery
           </span>
           <h3>
-            Views by audience
+            Profile activity
           </h3>
         </div>
-        <div class="ig-bars-clean" id="viewsByAudience"   ></div>
+        <div class="ig-number-list" id="profileActivity"></div>
       </article>
     </section>
     <section class="ig-two-col">
@@ -145,8 +111,8 @@
         </div>
         <div class="ig-number-list">
           <div>
-            <span>Non-follower views</span>
-            <strong id="nonFollowerHighlight"></strong>
+            <span>New follows</span>
+            <strong id="grossFollows"></strong>
           </div>
           <div>
             <span>Accounts reached</span>
@@ -177,7 +143,7 @@
             Audience
           </span>
           <h3>
-            Gender split
+            Follower gender
           </h3>
         </div>
         <div class="ig-bars-clean" id="gender"   ></div>
@@ -189,12 +155,11 @@
           Age range
         </span>
         <h3>
-          Audience by age
+          Followers by age
         </h3>
       </div>
       <div class="ig-bars-clean" id="age"  ></div>
     </section>
-    </details>
   </main>
 </div>
 </body>
