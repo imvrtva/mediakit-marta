@@ -40,43 +40,55 @@
 
   const data = snapshot[platform];
   if (!usable(data)) return;
-  const panel = document.querySelector("[data-live-insights]");
-  const labels = platform === "instagram"
-    ? [
-        ["followers", "Followers"],
-        ["reach", "Accounts reached"],
-        ["views", "Views"],
-        ["interactions", "Content interactions"],
-        ["femaleFollowersPercent", "Women among followers", "%"],
-      ]
-    : [
-        ["followers", "Followers"],
-        ["videoViews", "Video views"],
-        ["videoLikes", "Video likes"],
-        ["videoComments", "Video comments"],
-        ["videoShares", "Video shares"],
-      ];
-  panel.querySelector("time").dateTime = data.updatedAt;
-  panel.querySelector("time").textContent = date.format(new Date(data.updatedAt));
+  const set = (id, value) => {
+    const element = document.getElementById(id);
+    element.textContent = value;
+    element.hidden = false;
+  };
+  const updated = date.format(new Date(data.updatedAt));
 
-  const note = panel.querySelector("[data-live-period]");
-  if (platform === "instagram" && Number.isFinite(Date.parse(data.periodStart)) && Number.isFinite(Date.parse(data.periodEnd))) {
-    const lastDay = new Date(Date.parse(data.periodEnd) - 86400000);
-    note.textContent = `${date.format(new Date(data.periodStart))} – ${date.format(lastDay)} for reach, views and interactions. Followers are measured on the update date.`;
+  if (platform === "instagram") {
+    set("followers", number.format(data.followers));
+    set("followerGrowth", `Updated ${updated}`);
+    const start = Date.parse(data.periodStart);
+    const end = Date.parse(data.periodEnd);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
+    const period = `${date.format(new Date(start))} – ${date.format(new Date(end - 86400000))}`;
+    if (valid(data.views)) {
+      set("totalViews", number.format(data.views));
+      set("igViewsPeriod", period);
+      document.getElementById("accountsReached").parentElement.hidden = !valid(data.reach);
+      if (valid(data.reach)) set("accountsReached", number.format(data.reach));
+    }
+    if (valid(data.interactions)) {
+      set("totalInteractions", number.format(data.interactions));
+      set("igInteractionsPeriod", period);
+    }
+    return;
   }
-  if (platform === "tiktok" && valid(data.videos)) {
-    note.textContent = `Lifetime totals for the ${data.videos} most recent public videos as of this update.`;
-  }
-  const metrics = panel.querySelector("dl");
-  for (const [key, label, unit = ""] of labels) {
-    if (!valid(data[key])) continue;
+
+  set("ttFollowers", number.format(data.followers));
+  set("ttFollowersNote", `Updated ${updated}`);
+  const metrics = [
+    ["videoLikes", "Likes"],
+    ["videoComments", "Comments"],
+    ["videoShares", "Shares"],
+  ];
+  if (!valid(data.videos) || !valid(data.videoViews) || !metrics.every(([key]) => valid(data[key]))) return;
+
+  const videos = `${data.videos} most recent public videos · ${updated}`;
+  set("ttViews", number.format(data.videoViews));
+  set("ttViewsChange", `Lifetime views · ${videos}`);
+  set("ttEngagementNote", `Lifetime counts · ${videos}`);
+  const grid = document.getElementById("ttEngagementMetrics");
+  grid.replaceChildren();
+  for (const [key, label] of metrics) {
     const card = document.createElement("div");
-    const title = document.createElement("dt");
-    const value = document.createElement("dd");
+    const title = document.createElement("span");
+    const value = document.createElement("strong");
     title.textContent = label;
-    value.textContent = number.format(data[key]) + unit;
+    value.textContent = number.format(data[key]);
     card.append(title, value);
-    metrics.append(card);
+    grid.append(card);
   }
-  panel.hidden = false;
 })();

@@ -182,8 +182,3 @@ img { display: block; max-width: 100%; }
 
 [hidden] { display: none !important; }
 #performance time { display: block; margin-top: .35rem; font-size: .75rem; }
-.live-insights { padding: clamp(1rem, 3vw, 2rem); margin-bottom: 2rem; background: var(--butter); }
-.live-insights h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
-.live-insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-bottom: 0; }
-.live-insights-grid > div { background: var(--paper); padding: 1rem; }
-.live-insights-grid dd { margin: 0; font: 2rem/1.1 var(--display); }

@@ -36,16 +36,11 @@
       <h1>@mvrtva insights</h1>
       <p id="period"></p>
     </section>
-    <section class="live-insights" data-live-insights hidden aria-labelledby="latest-insights">
-      <h2 id="latest-insights">Latest insights</h2>
-      <p>Updated <time></time></p>
-      <p data-live-period></p>
-      <dl class="live-insights-grid"></dl>
-    </section>
     <section class="ig-metrics-grid">
       <article class="ig-main-card dark">
         <span>Total views</span>
         <h2 id="totalViews"></h2>
+        <p id="igViewsPeriod" hidden></p>
         <p>
           <span id="accountsReached"></span>
           accounts reached
@@ -54,9 +49,7 @@
       <article class="ig-main-card">
         <span>Total interactions</span>
         <h2 id="totalInteractions"></h2>
-        <p>
-          Approximate total from format breakdown
-        </p>
+        <p id="igInteractionsPeriod">Approximate total from format breakdown</p>
       </article>
       <article class="ig-main-card">
         <span>Followers</span>
@@ -82,10 +75,10 @@
             Discovery
           </span>
           <h3>
-            Profile activity
+            Views by audience
           </h3>
         </div>
-        <div class="ig-number-list" id="profileActivity"></div>
+        <p>Breakdown unavailable for this period.</p>
       </article>
     </section>
     <section class="ig-two-col">
@@ -122,6 +115,8 @@
             <span>Net follower growth</span>
             <strong id="netFollowers"></strong>
           </div>
+          <div><span>Profile visits</span><strong>≈13K</strong></div>
+          <div><span>Bio link taps</span><strong>121</strong></div>
         </div>
       </article>
     </section>

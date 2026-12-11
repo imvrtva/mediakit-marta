@@ -46,12 +46,6 @@
       </h1>
       <p id="ttPeriod"></p>
     </section>
-    <section class="live-insights" data-live-insights hidden aria-labelledby="latest-insights">
-      <h2 id="latest-insights">Latest insights</h2>
-      <p>Updated <time></time></p>
-      <p data-live-period></p>
-      <dl class="live-insights-grid"></dl>
-    </section>
     <section class="tt-metrics-grid">
       <article class="tt-main-card dark">
         <span>
@@ -65,12 +59,12 @@
           Total viewers
         </span>
         <h2 id="ttViewers"></h2>
-        <p id="ttViewersChange"></p>
+        <p id="ttNewViewersSummary"></p>
       </article>
       <article class="tt-main-card">
-        <span>New viewers</span>
-        <h2 id="ttNewViewers"></h2>
-        <p id="ttNewViewersChange"></p>
+        <span>Followers</span>
+        <h2 id="ttFollowers">387.9K</h2>
+        <p id="ttFollowersNote">Last available count · September 2026</p>
       </article>
     </section>
     <section class="tt-full">
@@ -83,7 +77,8 @@
             Key engagement metrics
           </h3>
         </div>
-        <div class="tt-clean-grid" id="ttEngagementMetrics"   ></div>
+        <p id="ttEngagementNote" class="tt-note" hidden></p>
+        <div class="tt-clean-grid" id="ttEngagementMetrics"></div>
       </article>
     </section>
     <section class="tt-two-col">
@@ -106,10 +101,10 @@
       </article>
       <article class="tt-card">
         <div class="tt-card-head">
-          <span class="section-tag">Discovery</span>
-          <h3>Traffic sources</h3>
+          <span class="section-tag">Community</span>
+          <h3>Follower gender</h3>
         </div>
-        <div class="tt-bars" id="ttTrafficSources"></div>
+        <p>Breakdown unavailable for this period.</p>
       </article>
     </section>
     <section class="tt-full">
@@ -141,6 +136,7 @@
             </span>
             <strong id="ttNewViewerShare"></strong>
           </div>
+          <div><span>Traffic from For You</span><strong>81%</strong></div>
         </div>
         <p class="tt-note">
           Viewer metrics represent the audience reached during the selected

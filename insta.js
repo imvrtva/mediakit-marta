@@ -8,7 +8,6 @@ const instagramData = {
   grossFollows: "1,472",
   viewsByContent: { Reels: 621000, Stories: 272000, Posts: 63000 },
   interactionsByContent: { Reels: 44000, Stories: 5500, Posts: 2400 },
-  profileActivity: { "Profile visits": "≈13K", "Bio link taps": "121" },
   countries: { Italy: 97.3, Switzerland: 0.7, Germany: 0.3, Spain: 0.2, France: 0.1 },
   gender: { Women: 73.4, Men: 26.6 },
   age: { "13–17": 11.3, "18–24": 38.4, "25–34": 31.2, "35–44": 8.2, "45–54": 6, "55–64": 2.7, "65+": 2.1 },
@@ -50,9 +49,3 @@ renderInstagramBars("interactionsByContent", instagramData.interactionsByContent
 renderInstagramBars("countries", instagramData.countries);
 renderInstagramBars("gender", instagramData.gender);
 renderInstagramBars("age", instagramData.age);
-
-for (const [label, value] of Object.entries(instagramData.profileActivity)) {
-  const row = document.createElement("div");
-  row.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
-  document.getElementById("profileActivity").appendChild(row);
-}
